@@ -31,6 +31,7 @@ Die Reihenfolge ist fest: Die erste Station, an der eine Probe klappt, bestimmt 
 - 100 Beispielwörter: je 23 Verben, Adjektive und Nomen, 8 Artikelwörter, 3 Pronomen und 20 Wörter für die Restekiste. Jede Runde zieht 10 davon.
 - Die Beispielwörter sind so gewählt, dass jede Probe eindeutig ausgeht, auch wenn die Kinder die Formen selbst bilden. Aussortiert sind zum Beispiel „jemand“ (jemandes Eis), „sie“ (ihr Bruder), „unten“ (untere), „schön“ (schönen, geschönt) oder „Buch“ (du buchst).
 - Der Ding-Test ersetzt das Kunstwort „Blins“ aus dem Original.
+- Nach dem Landen färbt sich die Probenkarte in der Wortart-Farbe und zeigt, welche Probe entschieden hat (zum Beispiel „Artikel-Test: die Banane klappt“). In Level 1 und 2 geht es erst mit „Weiter“ weiter, die Kinder bestimmen das Tempo. In Level 3 geht es nach gut vier Sekunden automatisch weiter.
 - Zwei Proben pro Station stehen als Reiter nebeneinander, welche zuerst gezeigt wird, entscheidet der Zufall.
 - Vorlesen per Lautsprecher-Knopf, automatisches Vorlesen und Spielgeräusche sind beim Start aus und lassen sich oben rechts einschalten. Wie die Stimme klingt, hängt vom Gerät ab.
 - Farben haben je eine Aufgabe: Wortart-Farben nur in den Becken, Cyan und Orange nur für ✓ und ✗. Nichts blinkt öfter als dreimal pro Sekunde, und „Bewegung reduzieren“ wird respektiert.

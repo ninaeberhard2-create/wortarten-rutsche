@@ -182,6 +182,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <style>
 .panel{flex:none;margin-top:8px;background:#0b0914;border-radius:12px;padding:8px;color:#ecebf6}
 .probe{background:#f6f4ff;color:#15121f;padding:8px 12px 10px;height:clamp(140px,24svh,230px);overflow:auto}
+.probe.landed{background:var(--lc)}
+.probe.landed .gn,.probe.landed .fb.good,.probe.landed #pw{color:#15121f}
+.probe.landed .gq{font-weight:700}
 .gn{font-size:13px;color:#545066;margin:2px 0 6px 4px}
 .gq{margin:0 0 0 4px;font-size:16px;line-height:1.35}
 .pr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0 4px}
@@ -264,6 +267,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </ol>
 <div class="note">
 <p><b>Für Lehrkräfte:</b> Level 1 zeigt die fertige Probe als Vorschlag (du malst) und läuft ohne Timer. Level 2 zeigt nur den Rahmen (du ___st): Die Kinder bilden die Form selbst, die Lösung erscheint nach der Antwort. Level 3 ist wie Level 2, aber mit Timer und drei Leben.</p>
+<p>Nach dem Landen färbt sich die Probenkarte in der Farbe der Wortart und zeigt, welche Probe entschieden hat. In Level 1 und 2 geht es erst mit „Weiter“ zum nächsten Wort, die Kinder bestimmen das Tempo selbst; in Level 3 geht es nach gut vier Sekunden automatisch weiter.</p>
 <p>Der Lautsprecher in der Probenkarte liest die Probe vor; das Sprechblasen-Symbol oben schaltet automatisches Vorlesen ein, das Noten-Symbol die Spielgeräusche. Tasten: ← klappt, → klappt nicht. Farben haben je eine Aufgabe: Wortart-Farben nur in den Becken, Cyan und Orange nur für ✓ und ✗. An der aktiven Station leuchten genau die zwei möglichen Wege; alles andere tritt zurück. Schrift steht ohne Leuchten auf ruhigem Grund.</p>
 <p>An der Verb-, Adjektiv- und Nomen-Station stehen beide Proben als Reiter oben auf der Karte; welche zuerst gezeigt wird, entscheidet der Zufall, die Kinder können jederzeit wechseln. Der Tempus-Test verlangt das Präteritum und ist für Kinder mit wenig Deutsch die schwerere Wahl. Die Beispielwörter sind so gewählt, dass jede Probe eindeutig ausgeht. Der Ding-Test ersetzt das Kunstwort „Blins“.</p>
 <p>Nach dem Rutschbahnenmodell von Stephanie Schönenberg (Praxis Deutsch 282, 2020), vereinfacht für die Klassen 5 und 6.</p>
@@ -650,7 +654,7 @@ function showProbe(){
 function next(){
  if(S.i>=S.q.length)return end(false);
  S.s=0;S.ok=true;tw.textContent=word()[0];
- tw.classList.remove('shake','sink');place('R0');gate();
+ unland();tw.classList.remove('shake','sink');place('R0');gate();
 }
 function answer(v){
  if(busy||S.ph!=='play')return;busy=true;cancelAnimationFrame(raf);btns(false);
@@ -679,17 +683,25 @@ async function move(c){
  else if(s<4){const L=PATH['m'+(s+1)].getTotalLength();await slide('m'+(s+1),'R'+(s+1),false,0,L-restLen(L));if(r!==run)return;S.s=s+1;gate()}
  else{await slide('m5','LP',true);if(r===run)land('P')}
 }
+let landId=0;
 function land(k){
- const w=word()[0],r=run;S.land[k].push(w);let gp=30;if(S.ok){S.cb++;gp+=20*S.cb}S.sc+=gp;popPts('+'+gp,PT['L'+k],COL[k]);
+ const w=word()[0],r=run,dec=sol(),g=G[S.s],gname=S.alt&&g.an?g.an:g.n;
+ S.land[k].push(w);let gp=30;if(S.ok){S.cb++;gp+=20*S.cb}S.sc+=gp;popPts('+'+gp,PT['L'+k],COL[k]);
  hud();sLand();signs(-1);ring.hidden=true;setHL(null);splash(k);
  setTimeout(()=>{if(r===run)tw.classList.add('sink')},RM?0:300);
  const el=$('b'+k);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop','lit');setTimeout(()=>el.classList.remove('lit'),1500);
- const m=k==='R'?w+' kommt in die Restekiste.':w+' ist ein '+LBL[k]+'!'+(k==='P'&&ERS[w]?' Ersatzprobe: '+ERS[w]:'')+(S.ok&&S.cb>1?' Serie x'+S.cb:'');
- $('tabs').hidden=true;$('gn').hidden=false;$('gn').textContent=LBL[k];$('gq').textContent='Gelandet!';$('gq').hidden=false;$('pt').textContent=w;$('pw').hidden=true;fb(m,'good');if(tts)say(m);
- setTimeout(()=>{if(r!==run)return;S.i++;next()},RM?700:1300);
+ const head=k==='R'?w+' kommt in die Restekiste.':w+' ist ein '+LBL[k]+'!';
+ const why=(k==='R'?'„'+dec+'“ gibt es nicht. Das Wort bleibt immer gleich.':k==='P'?'„'+dec+'“ klappt nicht.'+(ERS[w]?' Ersatzprobe: '+ERS[w]:''):gname+': „'+dec+'“ klappt.')+(S.ok&&S.cb>1?' Serie x'+S.cb+'!':'');
+ card.style.setProperty('--lc',COL[k]);card.classList.add('landed');card.scrollTop=0;
+ $('tabs').hidden=true;$('gn').hidden=false;$('gn').textContent=LBL[k];$('gq').textContent=head;$('gq').hidden=false;$('pt').textContent=w;$('pw').hidden=true;
+ const id=++landId;
+ wait=()=>{if(id!==landId||r!==run)return;landId++;S.i++;next()};
+ fb(why,'good',true);if(tts)say(head+' '+why);
+ if(S.mode==='arcade')setTimeout(()=>{if(r===run&&id===landId&&wait){const f=wait;wait=null;$('wei').hidden=true;f()}},4500);
 }
+const unland=()=>{card.classList.remove('landed');card.style.removeProperty('--lc')};
 function end(over){
- $('tabs').hidden=true;$('gn').hidden=false;busy=true;cancelAnimationFrame(raf);btns(false);ring.hidden=true;signs(-1);setHL(null);
+ unland(); $('tabs').hidden=true;$('gn').hidden=false;busy=true;cancelAnimationFrame(raf);btns(false);ring.hidden=true;signs(-1);setHL(null);
  if(S.sc>best){best=S.sc;try{localStorage.setItem('wr-best',best)}catch(e){}}
  S.ph=over?'over':'end';hud();
  $('eh').textContent=over?'Game over':'Runde geschafft!';
@@ -710,7 +722,7 @@ function round(){
 const lvOf=()=>S.mode==='arcade'?3:S.pro?2:1;
 function newGame(L){S=fresh();S.mode=L===3?'arcade':'ueben';S.pro=L>1;round()}
 function menu(){
- $('ban').hidden=true;tok.style.visibility='';
+ unland();landId++; $('ban').hidden=true;tok.style.visibility='';
  $('tabs').hidden=true;$('gn').hidden=false;run++;busy=true;cancelAnimationFrame(raf);btns(false);S.ph='title';ring.hidden=true;signs(-1);setHL(null);
  $('oE').hidden=true;$('oT').hidden=false;ov.hidden=false;fb('');
  try{$('L1').focus({preventScroll:true})}catch(e){}
