@@ -90,7 +90,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-height:760px){.sign small{display:none}}
 .sign{position:relative;z-index:1;background:#0e0c19;border:2px solid #2f2a45;padding:4px 7px;font-weight:700;font-size:13px;line-height:1.2;color:#8f8aa8;text-align:left}
 .sign small{display:block;font-weight:400;font-size:13px;color:#6f6a88}
+.sign{opacity:0;transition:opacity .25s}
 .sign.on{border-color:#fff;background:#221d38;color:#fff;box-shadow:0 0 14px rgba(255,255,255,.5)}
+.sign.on{opacity:1}
 .sign.on small{color:#d9d5ea}
 .lg{margin:0;align-self:flex-start;padding-top:8px;font-size:13px;line-height:1.9;color:#d9d5ea}
 .key,.sig{display:inline-grid;place-items:center;width:20px;height:20px;font-weight:700;font-size:14px;line-height:1;color:var(--night);vertical-align:middle;margin-right:4px}
