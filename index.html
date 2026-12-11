@@ -34,6 +34,23 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
 <main class="wrap">
 <div class="cab">
+<div class="ov" id="ov">
+<div class="card pxc" id="oT">
+<h2 class="px">Bereit?</h2>
+<p>Bei jeder Station machst du die Probe: <b>Klappt</b> sie oder <b>klappt</b> sie <b>nicht</b>?</p>
+<div class="lvl" role="group" aria-label="Level wählen">
+<button class="pxc" id="L1"><span class="n px">L1<br>■□□</span><b>Level 1</b><small>Mit Vorschlägen · ohne Timer</small></button>
+<button class="pxc" id="L2"><span class="n px">L2<br>■■□</span><b>Level 2</b><small>Ohne Vorschläge · ohne Timer</small></button>
+<button class="pxc" id="L3"><span class="n px">L3<br>■■■</span><b>Level 3</b><small>Ohne Vorschläge · mit Timer</small></button>
+</div>
+</div>
+<div class="card pxc" id="oE" hidden>
+<h2 class="px" id="eh">Runde geschafft!</h2>
+<p id="es"></p>
+<div class="sum" id="esum"></div>
+<div class="go"><button class="p1 pxc" id="en">Nächste Runde</button><button class="p2 pxc" id="em">Menü</button></div>
+</div>
+</div>
 <div class="intro" id="intro" role="button" tabindex="0" aria-label="Wortarten-Rutsche. Tippen zum Starten."><canvas id="ic" aria-hidden="true"></canvas></div>
 <header class="marq"><h1 class="px">Wortarten-Rutsche</h1></header>
 
@@ -97,7 +114,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tok span.sink{transform:translateY(14px) scale(.35);opacity:0}
 .shake{animation:shake .45s}
 @keyframes shake{20%{transform:translateX(-7px) rotate(-4deg)}40%{transform:translateX(7px) rotate(4deg)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
-.ov{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:12px;background:rgba(7,6,13,.82);text-align:center;overflow:auto}
+.ov{position:absolute;inset:0;z-index:15;display:grid;place-items:center;padding:16px;background:rgba(7,6,13,.88);text-align:center;overflow:auto;border-radius:inherit;color:#ecebf6}
 .ov[hidden]{display:none}
 .card{background:#0e0c19;border:2px solid #4a4466;padding:18px 16px;max-width:400px;width:100%}
 .card[hidden]{display:none}
@@ -159,23 +176,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </div>
 <div class="tok" id="tok" aria-hidden="true"><span class="pxc" id="tw">Hund</span></div>
 
-<div class="ov" id="ov">
-<div class="card pxc" id="oT">
-<h2 class="px">Bereit?</h2>
-<p>Bei jeder Station machst du die Probe: <b>Klappt</b> sie oder <b>klappt</b> sie <b>nicht</b>?</p>
-<div class="lvl" role="group" aria-label="Level wählen">
-<button class="pxc" id="L1"><span class="n px">L1<br>■□□</span><b>Level 1</b><small>Mit Vorschlägen · ohne Timer</small></button>
-<button class="pxc" id="L2"><span class="n px">L2<br>■■□</span><b>Level 2</b><small>Ohne Vorschläge · ohne Timer</small></button>
-<button class="pxc" id="L3"><span class="n px">L3<br>■■■</span><b>Level 3</b><small>Ohne Vorschläge · mit Timer</small></button>
-</div>
-</div>
-<div class="card pxc" id="oE" hidden>
-<h2 class="px" id="eh">Runde geschafft!</h2>
-<p id="es"></p>
-<div class="sum" id="esum"></div>
-<div class="go"><button class="p1 pxc" id="en">Nächste Runde</button><button class="p2 pxc" id="em">Menü</button></div>
-</div>
-</div>
 <div class="ban px" id="ban" hidden></div>
 </section>
 
@@ -472,7 +472,7 @@ const COL={V:'#f66b71',A:'#5ed476',N:'#6496f4',B:'#afd1fc',P:'#b484e8',R:'#b0afb
 const EX={V:1,A:2,N:3,B:4,P:4,R:0};
 const MIX={V:2,A:2,N:2,B:1,P:1,R:2};
 const PRAISE=['Richtig!','Genau!','Stark!','Super!','Jawoll!'];
-const fresh=()=>({mode:'arcade',pro:false,alt:0,lv:1,sc:0,hp:3,cb:0,q:[],i:0,s:0,ok:true,land:{V:[],A:[],N:[],B:[],P:[],R:[]},ph:'title'});
+const fresh=()=>({mode:'ueben',pro:false,alt:0,lv:1,sc:0,hp:3,cb:0,q:[],i:0,s:0,ok:true,land:{V:[],A:[],N:[],B:[],P:[],R:[]},ph:'title'});
 let S=fresh(),busy=true,cur=null,raf=0,run=0,wait=null,ac=null;
 let snd=false,tts=false,best=0;
 try{const o=JSON.parse(localStorage.getItem('wr-set')||'{}');snd=o.snd===true;tts=!!o.tts;best=+(localStorage.getItem('wr-best')||0)||0}catch(e){}
