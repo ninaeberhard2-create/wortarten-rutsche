@@ -207,9 +207,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .vh[hidden]{display:none}
 .tabs p{margin:6px 0 0;font-size:15px;font-weight:700;color:#545066}
 .gn[hidden]{display:none}
-#wei{min-height:44px;border:0;background:#15121f;color:#fff;padding:0 16px;font-weight:700}
-#wei[hidden]{display:none}
 .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+#wei{grid-column:1/-1;--c:#fff}
+#wei[hidden],.btns.next #yes,.btns.next #no{display:none}
 .ab{min-height:clamp(56px,9svh,88px);border:3px solid var(--c);background:#0e0c19;display:grid;place-items:center;align-content:center;gap:2px;font-weight:700;font-size:18px;line-height:1.1;color:#fff;box-shadow:0 0 22px -4px var(--c),inset 0 0 18px -8px var(--c),inset 0 -5px 0 rgba(0,0,0,.45);transition:transform .08s,background .08s}
 .ab:active:not(:disabled){transform:translateY(3px);background:var(--c);color:var(--night)}
 .ab:active:not(:disabled) b{color:var(--night);text-shadow:none}
@@ -233,9 +233,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <p class="gq" id="gq">Kann sich das Wort ändern? Gibt es diese Form?</p>
 <div class="pr"><div><span id="pt">Hund → Hunde</span><span id="pw" hidden>Dein Wort: <b id="pww"></b></span></div><button class="pxc" id="say" aria-label="Probe vorlesen" title="Vorlesen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
 <p class="vh" id="vh" hidden>Vorlesen klappt auf diesem Gerät gerade nicht. Prüfe den Ton und den Lautlos-Schalter oder öffne das Spiel im Browser.</p>
-<div class="fb" id="fb" aria-live="polite"><span id="fbt"></span><button class="pxc" id="wei" hidden>Weiter</button></div>
+<div class="fb" id="fb" aria-live="polite"><span id="fbt"></span></div>
 </div>
-<div class="btns">
+<div class="btns" id="btns">
+<button class="ab" id="wei" hidden><b aria-hidden="true">➜</b>Weiter<small>Eingabetaste</small></button>
 <button class="ab yes" id="yes"><b aria-hidden="true">✓</b>Klappt<small>Taste ←</small></button>
 <button class="ab no" id="no"><b aria-hidden="true">✗</b>Klappt nicht<small>Taste →</small></button>
 </div>
@@ -632,7 +633,8 @@ function hud(){
 }
 function btns(on){$('yes').disabled=!on;$('no').disabled=!on}
 const card=document.querySelector('.probe');
-function fb(t,cls,more){$('fbt').textContent=t;$('fb').className='fb '+(cls||'');$('wei').hidden=!more;if(more)card.scrollTop=card.scrollHeight;if(more)try{$('wei').focus({preventScroll:true})}catch(e){}}
+function showWei(on){$('wei').hidden=!on;$('btns').classList.toggle('next',on);if(on)try{$('wei').focus({preventScroll:true})}catch(e){}}
+function fb(t,cls,more){$('fbt').textContent=t;$('fb').className='fb '+(cls||'');showWei(!!more);if(more)card.scrollTop=card.scrollHeight}
 function signs(i){document.querySelectorAll('.sign').forEach((g,j)=>g.classList.toggle('on',j===i))}
 function timer(){
  cancelAnimationFrame(raf);if(S.mode!=='arcade'){$('tb').style.width='100%';return}
@@ -697,7 +699,7 @@ function land(k){
  const id=++landId;
  wait=()=>{if(id!==landId||r!==run)return;landId++;S.i++;next()};
  fb(why,'good',true);if(tts)say(head+' '+why);
- if(S.mode==='arcade')setTimeout(()=>{if(r===run&&id===landId&&wait){const f=wait;wait=null;$('wei').hidden=true;f()}},4500);
+ if(S.mode==='arcade')setTimeout(()=>{if(r===run&&id===landId&&wait){const f=wait;wait=null;showWei(false);f()}},4500);
 }
 const unland=()=>{card.classList.remove('landed');card.style.removeProperty('--lc')};
 function end(over){
@@ -732,7 +734,7 @@ $('L1').onclick=()=>newGame(1);$('L2').onclick=()=>newGame(2);$('L3').onclick=()
 $('en').onclick=()=>{if(S.ph==='over')newGame(lvOf());else{S.lv++;round()}};
 $('em').onclick=menu;$('menu').onclick=menu;
 $('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);
-$('wei').onclick=()=>{const f=wait;wait=null;$('wei').hidden=true;if(f)f()};
+$('wei').onclick=()=>{const f=wait;wait=null;showWei(false);if(f)f()};
 const pickT=v=>{if(busy||S.ph!=='play'||S.alt===v)return;S.alt=v;showProbe();if(tts)sayProbe()};
 $('t0').onclick=()=>pickT(0);$('t1').onclick=()=>pickT(1);
 const setOpt=()=>{$('snd').setAttribute('aria-pressed',snd);$('tts').setAttribute('aria-pressed',tts)};
