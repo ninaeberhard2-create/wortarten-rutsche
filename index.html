@@ -164,6 +164,7 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 .tabs p{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--soft)}
 #say{flex:none;width:48px;height:48px;border:3px solid var(--ink);border-radius:12px;background:var(--cream);display:grid;place-items:center}
 #say.on{background:var(--ink);color:var(--cream)}
+#say[hidden],.hb button[hidden]{display:none}
 .vh{margin:8px 0 0 2px;font-size:15px;line-height:1.35;border-left:6px solid var(--no);padding-left:9px}
 .vh[hidden]{display:none}
 .gn[hidden]{display:none}
@@ -223,7 +224,7 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 <p><b>Für Lehrkräfte:</b> Level 1 zeigt die fertige Probe als Vorschlag (du malst) und läuft ohne Timer. Level 2 zeigt nur den Rahmen (du ___st): Die Kinder bilden die Form selbst, die Lösung erscheint nach der Antwort. Level 3 ist wie Level 2, aber mit Timer und drei Leben.</p>
 <p><b>Begriffe:</b> Alle Namen der Proben, Becken und Wege stammen aus der Rutschbahn-Vorlage: veränderbar und nicht veränderbar am Start, möglich und nicht möglich an den Stationen. steigerbar? und die Einsetzprobe stehen in der Vorlage untereinander; im Spiel teilen sie sich eine Station mit zwei Reitern, weil beide ins Adjektiv-Becken führen, genauso wie 3er-Reihe Tempusprobe und Person beim Verb. Die Einsetzprobe nutzt wie die Vorlage das Fantasiewort „Blins“: Weil es kein echtes Nomen ist, zählt nur, ob das Wort in die Lücke passt.</p>
 <p>Nach dem Landen färbt sich die Probenkarte in der Farbe der Wortart und zeigt, welche Probe entschieden hat. In Level 1 und 2 geht es erst mit „Weiter“ zum nächsten Wort, in Level 3 nach gut vier Sekunden automatisch.</p>
-<p>Farben haben je eine Aufgabe: Wortart-Farben nur in den Becken, Türkis nur für möglich, Orange nur für nicht möglich. Alle Knöpfe tragen dunkle Schrift mit mindestens 7:1 Kontrast und einen schwarzen Rand. Der Lautsprecher in der Probenkarte liest die Probe vor; oben schaltet die Sprechblase automatisches Vorlesen ein, die Note die Spielgeräusche. Tasten: ← möglich, → nicht möglich.</p>
+<p>Farben haben je eine Aufgabe: Wortart-Farben nur in den Becken, Türkis nur für möglich, Orange nur für nicht möglich. Alle Knöpfe tragen dunkle Schrift mit mindestens 7:1 Kontrast und einen schwarzen Rand. In Level 1 liest der Lautsprecher in der Probenkarte die Probe vor, und oben schaltet die Sprechblase automatisches Vorlesen ein. In Level 2 und 3 ist die Sprachausgabe aus, weil die Kinder die Formen dort selbst bilden. Die Note schaltet die Spielgeräusche. Tasten: ← möglich, → nicht möglich.</p>
 <p>Nach dem Rutschbahnenmodell von Stephanie Schönenberg (Praxis Deutsch 282, 2020), vereinfacht für die Klassen 5 und 6.</p>
 </div>
 </section>
@@ -624,7 +625,9 @@ function webSay(t){
   setTimeout(()=>{if(!started&&!ss.speaking)noVoice()},2500);
  }catch(e){noVoice()}
 }
+const voiceOK=()=>lvOf()===1;
 function say(raw){
+ if(!voiceOK())return;
  const t=raw.replace(/\n/g,', ').replace(/→/g,', ').replace(/·/g,', ').replace(/_+/g,' Lücke ').replace(/[„“]/g,'').replace(/\//g,', ').replace(/\s+/g,' ').trim();
  if(!t)return;
  if(TT){TT.speak(t,{language:'de',rate:.85}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){TT=null;webSay(t)}else if(c==='rate_limited')webSay(t)});return}
@@ -650,6 +653,7 @@ function hud(){
  $('hp').textContent=S.mode==='arcade'?'♥'.repeat(Math.max(0,S.hp))+'♡'.repeat(Math.max(0,3-S.hp)):'Ohne Timer';
  $('hp').classList.toggle('off',S.mode!=='arcade');$('hp').setAttribute('aria-label',S.mode==='arcade'?S.hp+' Leben':'Ohne Timer');
  for(const k in S.land)$('c'+k).textContent=S.land[k].length;
+ const v=voiceOK();$('say').hidden=!v;$('tts').hidden=!v;if(!v){$('vh').hidden=true;try{speechSynthesis.cancel()}catch(e){}}
  $('tm').style.visibility=S.mode==='arcade'?'visible':'hidden';
 }
 function btns(on){$('yes').disabled=!on;$('no').disabled=!on}

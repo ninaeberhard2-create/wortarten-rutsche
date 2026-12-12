@@ -44,7 +44,7 @@ Die Reihenfolge ist fest: Die erste Station, an der eine Probe möglich ist, bes
 - Die Einsetzprobe nutzt wie die Vorlage das Fantasiewort „Blins“. Weil es kein echtes Nomen ist, zählt nur, ob das Wort in die Lücke passt. Die Probenkarte sagt dazu: „Blins ist ein Fantasiewort.“
 - Nach dem Landen färbt sich die Probenkarte in der Wortart-Farbe und zeigt, welche Probe entschieden hat (zum Beispiel „der/die/das-Test → die Banane ist möglich“). In Level 1 und 2 geht es erst mit „Weiter“ weiter, die Kinder bestimmen das Tempo. In Level 3 geht es nach gut vier Sekunden automatisch weiter.
 - Zwei Proben pro Station stehen als Reiter nebeneinander, in der Reihenfolge der Vorlage. Welche zuerst ausgewählt ist, entscheidet der Zufall.
-- Vorlesen per Lautsprecher-Knopf, automatisches Vorlesen und Spielgeräusche sind beim Start aus und lassen sich oben rechts einschalten. Wie die Stimme klingt, hängt vom Gerät ab.
+- Vorlesen gibt es nur in Level 1: per Lautsprecher-Knopf in der Probenkarte oder automatisch über die Sprechblase oben rechts. In Level 2 und 3 ist die Sprachausgabe aus, weil die Kinder die Formen dort selbst bilden. Automatisches Vorlesen und Spielgeräusche sind beim Start aus. Wie die Stimme klingt, hängt vom Gerät ab.
 - Nichts blinkt öfter als dreimal pro Sekunde, und „Bewegung reduzieren“ wird respektiert.
 
 ## Grundlage
