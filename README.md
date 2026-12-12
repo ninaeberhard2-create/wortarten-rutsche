@@ -55,4 +55,4 @@ Die Reihenfolge ist fest: Die erste Station, an der eine Probe möglich ist, bes
 
 ## Grundlage
 
-Nach dem Rutschbahnenmodell von Stephanie Schönenberg: „Woran erkennt man Wortarten am besten? Ein Rutschbahnenmodell zur Systematisierung von Wortarten einsetzen“, Praxis Deutsch 282 (2020). Das Spiel ist eine eigene, vereinfachte Umsetzung für die Klassen 5 und 6.
+Nach dem Rutschbahnenmodell von Stephanie Schönenberg: „Woran erkennt man Wortarten am besten? Ein Rutschbahnenmodell zur Systematisierung von Wortarten einsetzen“, Praxis Deutsch 282 (2020). Das Spiel ist eine eigene digitale Umsetzung.
