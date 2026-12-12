@@ -372,8 +372,9 @@ const W=[
  ['mancher', 'B', 'mancher → manche', 'du mancherst', 'das mancher Ding', 'der mancher · die mancher · das mancher', 'mancher Bruder · manche Tasche · manches Eis'],
  ['irgendein', 'B', 'irgendein → irgendeine', 'du irgendeinst', 'das irgendein Ding', 'der irgendein · die irgendein · das irgendein', 'irgendein Bruder · irgendeine Tasche · irgendein Eis'],
  ['ich', 'P', 'ich → mich', 'du ichst', 'das ich Ding', 'der ich · die ich · das ich', 'ich Bruder · ich Tasche · ich Eis'],
- ['es', 'P', 'es → ihm', 'du esst', 'das es Ding', 'der es · die es · das es', 'es Bruder · es Tasche · es Eis'],
  ['er', 'P', 'er → ihn', 'du erst', 'das er Ding', 'der er · die er · das er', 'er Bruder · er Tasche · er Eis'],
+ ['du', 'P', 'du → dich', 'du dust', 'das du Ding', 'der du · die du · das du', 'du Bruder · du Tasche · du Eis'],
+ ['sie', 'P', 'sie → ihnen', 'du siest', 'das sie Ding', 'der sie · die sie · das sie', 'sie Bruder · sie Tasche · sie Eis'],
  ['und', 'R', 'und → unde'],
  ['auf', 'R', 'auf → aufe'],
  ['heute', 'R', 'heute → heuter'],
@@ -393,7 +394,8 @@ const W=[
  ['dort', 'R', 'dort → dorte'],
  ['nie', 'R', 'nie → nier'],
  ['immer', 'R', 'immer → immere'],
- ['auch', 'R', 'auch → auche']
+ ['auch', 'R', 'auch → auche'],
+ ['dann', 'R', 'dann → danne']
 ];
 const ALT={
  'malen':{1:'ich male · ich malte · ich habe gemalt'},
@@ -468,7 +470,8 @@ const ALT={
  'er':{2:'er · erer · am erersten'}
 };
 const AUTO={1:w=>'ich '+(w.endsWith('e')?w:w+'e')+' · ich '+w+'te · ich habe ge'+w+'t',2:w=>{const e=w.endsWith('e');return w+' · '+w+(e?'r':'er')+' · am '+(e?w.slice(0,-1):w)+'sten'},3:w=>'viele '+w};
-const ERS={ich:'Tom ruft: „Tom hat Hunger!“ → „Ich habe Hunger!“',es:'Das Eis schmeckt. → Es schmeckt.',er:'Der Hund bellt. → Er bellt.'};
+const ERS={ich:'Tom ruft: „Tom hat Hunger!“ → „Ich habe Hunger!“',es:'Das Eis schmeckt. → Es schmeckt.',er:'Der Hund bellt. → Er bellt.',du:'Zu Lena: „Kommt Lena mit?“ → „Kommst du mit?“',sie:'Die Kinder spielen. → Sie spielen.'};
+const L1ONLY=new Set(['du','sie']);
 const LBL={V:'Verb',A:'Adjektiv',N:'Nomen',B:'Artikelwort',P:'Pronomen',R:'Restekiste'};
 const COL={V:'#f66b71',A:'#5ed476',N:'#6496f4',B:'#afd1fc',P:'#b484e8',R:'#b0afbd'};
 const EX={V:1,A:2,N:3,B:4,P:4,R:0};
@@ -480,7 +483,7 @@ let snd=false,tts=false,best=0;
 try{const o=JSON.parse(localStorage.getItem('wr-set')||'{}');snd=o.snd===true;tts=!!o.tts;best=+(localStorage.getItem('wr-best')||0)||0}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('wr-set',JSON.stringify({snd,tts}))}catch(e){}};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pick=()=>{let q=[];for(const k in MIX)q=q.concat(shuf(W.map((w,i)=>w[1]===k?i:-1).filter(i=>i>=0)).slice(0,MIX[k]));return shuf(q)};
+const pick=()=>{let q=[];for(const k in MIX)q=q.concat(shuf(W.map((w,i)=>w[1]===k&&!(S.pro&&L1ONLY.has(w[0]))?i:-1).filter(i=>i>=0)).slice(0,MIX[k]));return shuf(q)};
 const word=()=>W[S.q[S.i]];
 const lines=t=>t.replace(/ · /g,'\n');
 const sol=()=>{const w=word()[0],s=S.s;return S.alt?((ALT[w]&&ALT[w][s])||AUTO[s](w)):word()[2+s]};
