@@ -10,7 +10,7 @@ Steuerung: Knöpfe antippen oder Tasten ← (möglich) und → (nicht möglich).
 
 ## Auf der Tafel und am Laptop
 
-Im Querformat (ab 900 px Breite) wechselt das Spiel in eine eigene Ansicht: links das Spielfeld in voller Höhe, rechts Punkteleiste, Probenkarte und große Knöpfe. Schrift und Knöpfe wachsen mit der Bildschirmgröße, damit das Spiel auch von hinten im Klassenraum lesbar ist und sich auf einer digitalen Tafel per Touch spielen lässt. Der Knopf mit den vier Ecken schaltet auf Vollbild. Die Hinweise für Lehrkräfte stehen unter dem Spiel.
+Im Querformat (ab 640 px Breite, also auch auf dem Handy quer) wechselt das Spiel in eine eigene Ansicht: links das Spielfeld in voller Höhe, rechts Punkteleiste, Probenkarte und große Knöpfe. Schrift und Knöpfe wachsen mit der Bildschirmgröße, damit das Spiel auch von hinten im Klassenraum lesbar ist und sich auf einer digitalen Tafel per Touch spielen lässt. Der Knopf mit den vier Ecken schaltet auf Vollbild. Die Hinweise für Lehrkräfte stehen unter dem Spiel.
 
 ## Level
 
