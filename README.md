@@ -45,6 +45,8 @@ Die Reihenfolge ist fest: Die erste Station, an der eine Probe möglich ist, bes
 - Nach dem Landen färbt sich die Probenkarte in der Wortart-Farbe und zeigt, welche Probe entschieden hat (zum Beispiel „der/die/das-Test → die Banane ist möglich“). In Level 1 und 2 geht es erst mit „Weiter“ weiter, die Kinder bestimmen das Tempo. In Level 3 geht es nach gut vier Sekunden automatisch weiter.
 - Zwei Proben pro Station stehen als Reiter nebeneinander, in der Reihenfolge der Vorlage. Welche zuerst ausgewählt ist, entscheidet der Zufall.
 - Vorlesen gibt es nur in Level 1: per Lautsprecher-Knopf in der Probenkarte oder automatisch über die Sprechblase oben rechts. In Level 2 und 3 ist die Sprachausgabe aus, weil die Kinder die Formen dort selbst bilden. Automatisches Vorlesen und Spielgeräusche sind beim Start aus. Wie die Stimme klingt, hängt vom Gerät ab.
+- Vorgelesen wird Deutsch, mit einem eigenen Sprechtext ohne Pfeile, Lücken und Zeichen (zum Beispiel „Dreier-Reihe“ statt „3er-Reihe“). Mit der Browser-Stimme wählt das Spiel die beste installierte deutsche Stimme, bevorzugt erweiterte oder natürliche Stimmen, und meidet Spaß-Stimmen.
+- Wer mehrere Wörter ohne Fehler sortiert, bekommt Bonuspunkte. Bei 3, 5 und 10 richtig hintereinander erscheint ein kurzer Hinweis auf der Karte; er wird nicht vorgelesen.
 - Nichts blinkt öfter als dreimal pro Sekunde, und „Bewegung reduzieren“ wird respektiert.
 
 ## Grundlage

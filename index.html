@@ -610,30 +610,35 @@ const sBad=()=>{tone(220,.18,'sawtooth',0,.05);tone(150,.28,'sawtooth',.15,.05)}
 const sLand=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.12,'square',i*.08,.045))};
 /* Vorlesen: zuerst die Claude-Stimme der Seite, sonst die Stimme des Browsers */
 let TT=null;
-try{const u=window.claude&&window.claude.use;if(u)window.claude.use('tts').then(t=>{TT=t;if(t&&t.onState)t.onState(({state})=>$('say').classList.toggle('on',state==='speaking'))}).catch(()=>{})}catch(e){}
+let blocked=false;
+try{const u=window.claude&&window.claude.use;if(u)window.claude.use('tts').then(async t=>{if(!t)return;try{const l=await (t.languages?t.languages():Promise.resolve(['de']));if(l&&!l.some(x=>/^de/i.test(x)))return}catch(e){}TT=t;t.onState&&t.onState(({state,reason})=>{$('say').classList.toggle('on',state!=='idle');if(reason==='not_granted'||reason==='unavailable')voiceGone(reason)})}).catch(()=>{})}catch(e){}
+function voiceGone(r){if(r==='not_granted'){blocked=true;hud()}else TT=null}
 let deVoice=null;
-function pickVoice(){try{const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de(-|_|$)/i.test(x.lang))||null}catch(e){}}
+const vScore=x=>{const n=x.name;let s=0;if(/^de[-_]DE/i.test(x.lang))s+=3;if(/premium|enhanced|erweitert|verbessert|natural|neural|online/i.test(n))s+=8;if(/google/i.test(n))s+=5;if(/anna|helena|petra|markus|yannick|katja|conrad|seraphina|amala|vicki|marlene|hans/i.test(n))s+=2;if(/eloquence|eddy|flo|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley|bad news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|kathy|ralph/i.test(n))s-=20;return s};
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^de([-_]|$)/i.test(x.lang));deVoice=v.sort((a,b)=>vScore(b)-vScore(a))[0]||null}catch(e){}}
 try{if('speechSynthesis' in window){pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}}catch(e){}
 function noVoice(){$('vh').hidden=false}
 function webSay(t){
  try{
   if(!('speechSynthesis' in window)){noVoice();return}
-  const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;if(deVoice)u.voice=deVoice;
+  const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.lang=deVoice?deVoice.lang:'de-DE';u.rate=.9;u.pitch=1;if(deVoice)u.voice=deVoice;
   let started=false;u.onstart=()=>{started=true;$('vh').hidden=true};u.onerror=()=>{if(!started)noVoice()};
   const go=()=>{try{ss.resume();ss.speak(u)}catch(e){noVoice()}};
   if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,120)}else go();
   setTimeout(()=>{if(!started&&!ss.speaking)noVoice()},2500);
  }catch(e){noVoice()}
 }
-const voiceOK=()=>lvOf()===1;
+const voiceOK=()=>lvOf()===1&&!blocked;
 function say(raw){
  if(!voiceOK())return;
- const t=raw.replace(/\n/g,', ').replace(/→/g,', ').replace(/·/g,', ').replace(/_+/g,' Lücke ').replace(/[„“]/g,'').replace(/\//g,', ').replace(/\s+/g,' ').trim();
+ const t=raw.replace(/[„“"✓✗★]/g,'').replace(/3er-Reihe/g,'Dreier-Reihe').replace(/\s*(→|·|\n|\/)\s*/g,', ').replace(/_+/g,' ').replace(/\s+([.,!?:])/g,'$1').replace(/,\s*,/g,',').replace(/([.!?:]),/g,'$1').replace(/\s+/g,' ').trim();
  if(!t)return;
- if(TT){TT.speak(t,{language:'de',rate:.85}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){TT=null;webSay(t)}else if(c==='rate_limited')webSay(t)});return}
+ if(TT){TT.speak(t,{language:'de',rate:.9}).catch(e=>{const c=e&&e.code;if(c==='not_granted')voiceGone(c);else if(c==='unavailable'){voiceGone(c);webSay(t)}else if(c==='rate_limited'||c==='upstream_error')webSay(t)});return}
  webSay(t);
 }
-const sayProbe=()=>{const g=G[S.s],a=S.alt&&g.an;say(S.pro?(a?g.apq:g.pq)+' Dein Wort: '+word()[0]:probe())};
+const SPK={'Person du___st':'Person mit du','3er-Reihe Tempusprobe':'Dreier-Reihe, Tempusprobe','Einsetzprobe der___Blins':'Einsetzprobe','steigerbar?':'steigerbar','der/die/das-Test':'der-die-das-Test'};
+const spk=n=>SPK[n]||n;
+const sayProbe=()=>{const g=G[S.s],a=S.alt&&g.an;say(S.pro?(a?g.apq:g.pq)+' Dein Wort: '+word()[0]+'.':(a?g.aq:g.q)+' '+probe()+'.')};
 
 /* Spielablauf */
 let scShown=0,scRaf=0;
@@ -699,7 +704,7 @@ function wrong(c,late){
  TK.tin.classList.remove('shake');void TK.tin.getBBox();TK.tin.classList.add('shake');
  const p=sol();if(S.pro)$('pt').textContent=lines(p);$('gq').hidden=true;$('tabs').hidden=true;$('gn').hidden=false;$('gn').textContent=pname();
  const t=(late?'Zeit um! ':'Oh! ')+'„'+p+'“ – '+(c?'das gibt es.':'das gibt es nicht.')+' Also: '+(c?'✓ ':'✗ ')+verdict(c,S.s)+'.';
- setHL(S.s,c);fb(t,'bad',true);if(tts)say(t);
+ setHL(S.s,c);fb(t,'bad',true);if(tts)say((late?'Zeit um! ':'Oh! ')+p+'. '+(c?'Das gibt es.':'Das gibt es nicht.')+' Also: '+verdict(c,S.s)+'.');
  wait=()=>{if(S.mode==='arcade'&&S.hp<=0)return end(true);fb('');move(c)};
 }
 async function move(c){
@@ -720,12 +725,14 @@ function land(k){
  setTimeout(()=>{if(r===run&&id===landId)TK.tin.classList.add('sink')},RM?0:250);
  const el=$('b'+k);el.classList.remove('pop');void el.getBBox();el.classList.add('pop');
  const head=k==='R'?w+' kommt in die „Restekiste“.':w+' ist ein '+LBL[k]+'!';
- const why=(k==='R'?'„'+dec+'“ gibt es nicht. Das Wort ist nicht veränderbar.':k==='P'?'Kombinationstest → „'+dec+'“ ist nicht möglich.'+(ERS[w]?' Ersatzprobe: '+ERS[w]:''):gname+' → „'+dec+'“ ist möglich.')+(S.ok&&S.cb>1?' Serie x'+S.cb+'!':'');
+ const why=(k==='R'?'„'+dec+'“ gibt es nicht. Das Wort ist nicht veränderbar.':k==='P'?'Kombinationstest → „'+dec+'“ ist nicht möglich.'+(ERS[w]?' Ersatzprobe: '+ERS[w]:''):gname+' → „'+dec+'“ ist möglich.');
+ const ms=S.ok&&[3,5,10].includes(S.cb)?' ★ '+S.cb+' richtig hintereinander!':'';
+ const swhy=k==='R'?dec+'. Das gibt es nicht. Das Wort ist nicht veränderbar.':k==='P'?'Kombinationstest: '+dec+'. Das ist nicht möglich.'+(ERS[w]?' Ersatzprobe: '+ERS[w]:''):spk(gname)+': '+dec+'. Das ist möglich.';
  card.style.setProperty('--lc',COL[k]);card.classList.add('landed');card.scrollTop=0;
  $('tabs').hidden=true;$('gn').hidden=false;$('gn').textContent=POOL[k];$('gq').textContent=head;$('gq').hidden=false;$('pt').textContent=w;$('pw').hidden=true;
 
  wait=()=>{if(id!==landId||r!==run)return;landId++;S.i++;next()};
- fb(why,'good',true);if(tts)say(head+' '+why);
+ fb(why+ms,'good',true);if(tts)say(head+' '+swhy);
  if(S.mode==='arcade')setTimeout(()=>{if(r===run&&id===landId&&wait){const f=wait;wait=null;showWei(false);f()}},4500);
 }
 const unland=()=>{card.classList.remove('landed');card.style.removeProperty('--lc')};
