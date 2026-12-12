@@ -84,6 +84,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outli
 #hp.off{display:none}
 .tm{flex:none;height:8px;background:var(--cream);border-bottom:3px solid var(--ink)}
 .tm i{display:block;height:100%;width:100%;background:var(--ink)}
+.tm.off{visibility:hidden}
 .field{position:relative;flex:1 1 0;min-height:0;background:var(--dots),var(--paper)}
 #fs{position:absolute;inset:0;width:100%;height:100%;display:block}
 svg .pl{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink)}
@@ -130,7 +131,7 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 </style>
 <section class="screen" id="scr" aria-label="Spielfeld">
 <div class="hud"><span>Punkte <b class="px" id="sc">0</b></span><span><b class="px" id="st">Level 1</b><span class="rd"> · Runde <b class="px" id="lv">1</b></span></span><span id="hp">♥♥♥</span><span class="rk">Rekord <b class="px" id="hi">0</b></span>
-<div class="hb"><button id="snd" aria-pressed="false" aria-label="Spielgeräusche" title="Spielgeräusche an/aus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path class="of" d="M3 3l18 18"/></svg></button><button id="tts" aria-pressed="false" aria-label="Automatisch vorlesen" title="Automatisch vorlesen an/aus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H10l-5 4v-4H4z"/><path class="on" d="M8 9h8M8 12h5"/><path class="of" d="M3 3l18 18"/></svg></button><button id="menu" aria-label="Menü" title="Menü"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div>
+<div class="hb"><button id="snd" aria-pressed="false" aria-label="Spielgeräusche" title="Spielgeräusche an/aus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path class="of" d="M3 3l18 18"/></svg></button><button id="tts" aria-pressed="false" aria-label="Automatisch vorlesen" title="Automatisch vorlesen an/aus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H10l-5 4v-4H4z"/><path class="on" d="M8 9h8M8 12h5"/><path class="of" d="M3 3l18 18"/></svg></button><button id="full" aria-pressed="false" aria-label="Vollbild" title="Vollbild an/aus" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="of" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="on" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="menu" aria-label="Menü" title="Menü"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div>
 <div class="tm" id="tm"><i id="tb"></i></div>
 <div class="field" id="field">
 <svg id="fs" viewBox="0 0 340 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Wendelrutsche mit fünf Stationen. Becken: Verb, Adjektiv, Nomen, Artikelwörter, Pronomen und Restekiste."></svg>
@@ -165,6 +166,7 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 #say{flex:none;width:48px;height:48px;border:3px solid var(--ink);border-radius:12px;background:var(--cream);display:grid;place-items:center}
 #say.on{background:var(--ink);color:var(--cream)}
 #say[hidden],.hb button[hidden]{display:none}
+@media(max-width:600px){#full{display:none}}
 .vh{margin:8px 0 0 2px;font-size:15px;line-height:1.35;border-left:6px solid var(--no);padding-left:9px}
 .vh[hidden]{display:none}
 .gn[hidden]{display:none}
@@ -210,6 +212,69 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 .note p{margin:0 0 8px}
 .note b{color:var(--ink)}
 </style>
+<style>
+/* Querformat: Laptop und digitale Tafel */
+@media (min-width:900px) and (min-aspect-ratio:5/4) and (min-height:500px){
+ .wrap{display:block;max-width:none;padding:12px 14px 48px}
+ .wrap>.cab{position:relative;top:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);display:grid;grid-template-columns:min(60%,var(--fw,50%)) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"m m" "s h" "s t" "s p";column-gap:clamp(12px,1.4vw,26px);padding:clamp(10px,1vw,18px);border-radius:26px;box-shadow:8px 8px 0 var(--ink);-webkit-user-select:none;user-select:none}
+ .marq{grid-area:m;margin-bottom:clamp(8px,1.2vh,16px);padding:clamp(8px,1vh,14px)}
+ .marq h1{font-size:clamp(20px,2.2vw,40px)}
+ .screen{display:contents}
+ .field{grid-area:s;border:3px solid var(--ink);border-radius:20px;overflow:hidden}
+ .hud{grid-area:h;border:3px solid var(--ink);border-radius:18px;margin-bottom:clamp(8px,1.2vh,14px)}
+ .tm.off{display:none}
+ .tm{grid-area:t;border:3px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:clamp(8px,1.2vh,14px)}
+ .hud>span{flex:none}
+ .panel{grid-area:p;margin-top:0;display:flex;flex-direction:column;min-height:0}
+ .probe{flex:1 1 auto;height:auto;min-height:0;display:flex;flex-direction:column;padding:clamp(12px,2.2vh,30px) clamp(14px,1.8vw,36px);border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
+ .gn{font-size:clamp(15px,min(1.3vw,2.2vh),26px);margin-bottom:.5em}
+ .gq{font-size:clamp(17px,min(1.7vw,2.8vh),32px)}
+ .pr{flex:1 1 auto;align-items:center;margin-top:clamp(6px,1.4vh,20px)}
+ #pt{font-size:clamp(28px,min(3.8vw,6.4vh),80px)}
+ #pw{font-size:clamp(16px,min(1.5vw,2.4vh),28px)}
+ #say{width:clamp(48px,7vh,80px);height:clamp(48px,7vh,80px);border-radius:16px}
+ #say svg{width:52%;height:52%}
+ .vh{font-size:clamp(15px,1.3vw,24px)}
+ .fb{font-size:clamp(16px,min(1.6vw,2.6vh),30px);min-height:clamp(30px,4.5vh,54px)}
+ .tabs{margin-bottom:clamp(8px,1.4vh,18px)}
+ .tabs div{gap:clamp(8px,1vw,16px)}
+ .tabs button{min-height:clamp(50px,8vh,96px);font-size:clamp(15px,min(1.5vw,2.4vh),28px);border-radius:16px}
+ .tabs button small{font-size:.82em}
+ .tabs p{font-size:clamp(14px,min(1.2vw,2vh),24px)}
+ .btns{gap:clamp(12px,1.4vw,26px);margin-top:clamp(12px,1.8vh,24px)}
+ .ab{min-height:clamp(76px,16vh,180px);font-size:clamp(18px,min(2.1vw,3.4vh),42px);border-radius:20px;box-shadow:6px 6px 0 var(--ink);touch-action:manipulation}
+ .ab:active:not(:disabled),.ab:disabled{transform:translate(6px,6px)}
+ .ab b{font-size:1.45em}
+ .ab small{font-size:.5em}
+ .hud{font-size:clamp(14px,min(1.2vw,2.1vh),26px);gap:4px clamp(12px,1.4vw,28px);padding:clamp(5px,.9vh,12px) clamp(6px,.7vw,12px) clamp(5px,.9vh,12px) clamp(12px,1.2vw,22px);white-space:nowrap}
+ .hb{gap:clamp(6px,.6vw,10px)}
+ .hb button{width:clamp(40px,5.6vh,64px);height:clamp(40px,5.6vh,64px);border-radius:12px;touch-action:manipulation}
+ .hb button svg{width:52%;height:52%}
+ .tm{height:clamp(8px,1.1vh,16px)}
+ .ban{font-size:clamp(24px,3.2vw,64px);padding:clamp(12px,2.4vh,32px) 12px;border-radius:0}
+ .ov{border-radius:23px}
+ .card{max-width:clamp(400px,42vw,760px);padding:clamp(18px,2.8vh,40px) clamp(16px,2vw,40px);border-radius:26px;box-shadow:8px 8px 0 var(--ink)}
+ .card h2{font-size:clamp(22px,2.8vw,52px)}
+ .card p{font-size:clamp(16px,min(1.5vw,2.4vh),28px)}
+ .lvl{gap:clamp(12px,1.8vh,22px)}
+ .lvl button{min-height:clamp(64px,12vh,130px);padding:clamp(8px,1.3vh,18px) clamp(14px,1.5vw,28px);border-radius:18px;box-shadow:6px 6px 0 var(--ink);touch-action:manipulation}
+ .lvl button:active{transform:translate(6px,6px)}
+ .lvl .n{font-size:clamp(14px,1.3vw,24px)}
+ .lvl b{font-size:clamp(17px,min(1.8vw,2.9vh),34px)}
+ .lvl small{font-size:clamp(14px,min(1.3vw,2.1vh),24px)}
+ .go button{min-height:clamp(52px,9vh,100px);font-size:clamp(17px,min(1.6vw,2.7vh),30px);border-radius:18px;touch-action:manipulation}
+ .sum{max-height:30vh}
+ .sum div{font-size:clamp(15px,1.3vw,24px)}
+ .sum i{font-size:.85em}
+ .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:". s" "t s" "p s" "r s" ". s";column-gap:4vw;row-gap:clamp(14px,3.4vh,40px);justify-items:center;align-items:center;padding:clamp(20px,4vh,60px) clamp(20px,4vw,80px);border-radius:23px}
+ .intro .it{grid-area:t;font-size:clamp(44px,6.8vw,136px);line-height:.98}
+ .intro svg{grid-area:s;width:100%;height:100%;max-width:none;max-height:100%}
+ .intro .tap{grid-area:p;font-size:clamp(18px,2.1vw,40px);padding:.6em 1.3em}
+ .intro .rec{grid-area:r;font-size:clamp(15px,1.5vw,28px);margin:0}
+ .info{max-width:1180px;margin:clamp(36px,6vh,72px) auto 0;padding:0 6px}
+ .steps{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+}
+</style>
 <section class="info">
 <h2 class="px">So rutscht ein Wort</h2>
 <p>Von oben nach unten, immer in der Reihenfolge der Rutschbahn-Vorlage. Die erste Station, an der eine Probe möglich ist, bestimmt das Becken.</p>
@@ -225,6 +290,7 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 <p><b>Begriffe:</b> Alle Namen der Proben, Becken und Wege stammen aus der Rutschbahn-Vorlage: veränderbar und nicht veränderbar am Start, möglich und nicht möglich an den Stationen. steigerbar? und die Einsetzprobe stehen in der Vorlage untereinander; im Spiel teilen sie sich eine Station mit zwei Reitern, weil beide ins Adjektiv-Becken führen, genauso wie 3er-Reihe Tempusprobe und Person beim Verb. Die Einsetzprobe nutzt wie die Vorlage das Fantasiewort „Blins“: Weil es kein echtes Nomen ist, zählt nur, ob das Wort in die Lücke passt.</p>
 <p>Nach dem Landen färbt sich die Probenkarte in der Farbe der Wortart und zeigt, welche Probe entschieden hat. In Level 1 und 2 geht es erst mit „Weiter“ zum nächsten Wort, in Level 3 nach gut vier Sekunden automatisch.</p>
 <p>Farben haben je eine Aufgabe: Wortart-Farben nur in den Becken, Türkis nur für möglich, Orange nur für nicht möglich. Alle Knöpfe tragen dunkle Schrift mit mindestens 7:1 Kontrast und einen schwarzen Rand. In Level 1 liest der Lautsprecher in der Probenkarte die Probe vor, und oben schaltet die Sprechblase automatisches Vorlesen ein. In Level 2 und 3 ist die Sprachausgabe aus, weil die Kinder die Formen dort selbst bilden. Die Note schaltet die Spielgeräusche. Tasten: ← möglich, → nicht möglich.</p>
+<p><b>Auf der Tafel:</b> Im Querformat steht das Spielfeld links und die Probenkarte mit großen Knöpfen rechts. Der Knopf mit den vier Ecken oben rechts schaltet auf Vollbild.</p>
 <p>Nach dem Rutschbahnenmodell von Stephanie Schönenberg (Praxis Deutsch 282, 2020), vereinfacht für die Klassen 5 und 6.</p>
 </div>
 </section>
@@ -539,13 +605,14 @@ function arrowTag(x,y,ls,dir){
  const h=ls.length>1?38:24,g=grp(LAY.tags,{transform:`translate(${x},${y})`});
  const r=mk('path',{d:'',fill:CREAM,stroke:INK,'stroke-width':2.5,'stroke-linejoin':'round'},g);
  const ts=ls.map((l,i)=>{const t=mk('text',{x:0,y:(i-(ls.length-1)/2)*14+4.5,'text-anchor':'middle',class:'tg'},g);t.textContent=l;return t});
- TAGL.push({r,ts,h,dir});layoutTag(TAGL[TAGL.length-1]);return r;
+ TAGL.push({r,ts,h,dir,g,x,y});layoutTag(TAGL[TAGL.length-1]);return r;
 }
-function layoutTag({r,ts,h,dir}){
+function layoutTag({r,ts,h,dir,g,x,y}){
  let m=0;for(const t of ts){let w=0;try{w=t.getComputedTextLength()}catch(e){}m=Math.max(m,w||t.textContent.length*7.5)}
  const w=Math.ceil(m+30),ox=dir==='l'?5:-5;
  r.setAttribute('d',dir==='l'?`M${-w/2+10},${-h/2} H${w/2} V${h/2} H${-w/2+10} L${-w/2},0 Z`:`M${-w/2},${-h/2} H${w/2-10} L${w/2},0 L${w/2-10},${h/2} H${-w/2} Z`);
  for(const t of ts)t.setAttribute('x',ox);
+ g.setAttribute('transform',`translate(${Math.max(w/2+4,Math.min(336-w/2,x))},${y})`);
 }
 function badge(y){
  const g=grp(LAY.badges);mk('circle',{r:10.5,fill:y?'#2FD9CC':'#FF7A26',stroke:INK,'stroke-width':2.5},g);
@@ -659,7 +726,7 @@ function hud(){
  $('hp').classList.toggle('off',S.mode!=='arcade');$('hp').setAttribute('aria-label',S.mode==='arcade'?S.hp+' Leben':'Ohne Timer');
  for(const k in S.land)$('c'+k).textContent=S.land[k].length;
  const v=voiceOK();$('say').hidden=!v;$('tts').hidden=!v;if(!v){$('vh').hidden=true;try{speechSynthesis.cancel()}catch(e){}}
- $('tm').style.visibility=S.mode==='arcade'?'visible':'hidden';
+ $('tm').classList.toggle('off',S.mode!=='arcade');
 }
 function btns(on){$('yes').disabled=!on;$('no').disabled=!on}
 function btnLabels(){$('yl').textContent=verdict(true,S.s);$('nl').textContent=verdict(false,S.s)}
@@ -694,7 +761,7 @@ function answer(v){
  const c=right(),s=S.s;
  if(v===c){
   const pr=PRAISE[Math.floor(Math.random()*PRAISE.length)],p=sol();
-  S.sc+=S.pro?15:10;popPts('+'+(S.pro?15:10),PT['P'+s]);hud();
+  S.sc+=S.pro?15:10;popPts('+'+(S.pro?15:10),{x:PT['P'+s].x+64,y:PT['P'+s].y+8});hud();
   fb(S.pro?pr+' „'+p+'“ – '+(c?'das gibt es':'das gibt es nicht')+'. '+verdict(c,s).replace(/^./,m=>m.toUpperCase())+'.':pr,'good');
   if(S.pro)$('pt').textContent=lines(p);sGood();move(c)}
  else wrong(c,v===null);
@@ -767,6 +834,16 @@ function menu(){
 $('L1').onclick=()=>newGame(1);$('L2').onclick=()=>newGame(2);$('L3').onclick=()=>newGame(3);
 $('en').onclick=()=>{if(S.ph==='over')newGame(lvOf());else{S.lv++;round()}};
 $('em').onclick=menu;$('menu').onclick=menu;
+const D=document,isFull=()=>!!(D.fullscreenElement||D.webkitFullscreenElement);
+$('full').hidden=!(D.fullscreenEnabled||D.webkitFullscreenEnabled);
+$('full').onclick=()=>{try{const r=isFull()?(D.exitFullscreen||D.webkitExitFullscreen).call(D):(D.documentElement.requestFullscreen||D.documentElement.webkitRequestFullscreen).call(D.documentElement);if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+const fsSync=()=>$('full').setAttribute('aria-pressed',isFull());
+D.addEventListener('fullscreenchange',fsSync);D.addEventListener('webkitfullscreenchange',fsSync);
+/* Querformat: Spalte des Spielfelds passend zur Höhe */
+const CAB=document.querySelector('.cab');
+function fitCols(){const h=$('field').clientHeight;if(h>0)CAB.style.setProperty('--fw',Math.round(h*340/440+6)+'px')}
+try{new ResizeObserver(fitCols).observe(CAB)}catch(e){addEventListener('resize',fitCols)}
+fitCols();
 $('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);
 $('wei').onclick=()=>{const f=wait;wait=null;showWei(false);if(f)f()};
 const pickT=v=>{if(busy||S.ph!=='play'||S.alt===v)return;S.alt=v;showProbe();if(tts)sayProbe()};
