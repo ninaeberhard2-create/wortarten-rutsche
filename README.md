@@ -1,12 +1,12 @@
 # Wortarten-Rutsche
 
-Ein Arcade-Lernspiel zu Wortarten für die Klassen 5 und 6. Ein Wort rutscht durch eine Röhrenrutsche mit fünf Stationen. An jeder Station machen die Kinder eine grammatische Probe und entscheiden: **klappt** oder **klappt nicht**. Richtig sortiert landet das Wort im Becken für Verb, Adjektiv, Nomen, Artikelwort, Pronomen oder in der Restekiste.
+Ein Lernspiel zu Wortarten für die Klassen 5 und 6 nach dem Rutschbahnenmodell. Ein Wort rutscht eine Wendelrutsche hinunter. Am Start entscheiden die Kinder, ob das Wort **veränderbar** oder **nicht veränderbar** ist, danach an jeder Station, ob die Probe **möglich** oder **nicht möglich** ist. Richtig sortiert landet das Wort im Becken für Verb, Adjektiv, Nomen, Artikelwörter, Pronomen oder in der „Restekiste“.
 
 ## Spielen
 
 Die Datei `index.html` im Browser öffnen, oder über GitHub Pages spielen. Es wird nichts installiert, das Spiel läuft komplett im Browser.
 
-Steuerung: Knöpfe antippen oder Tasten ← (klappt) und → (klappt nicht).
+Steuerung: Knöpfe antippen oder Tasten ← (möglich) und → (nicht möglich).
 
 ## Level
 
@@ -18,24 +18,34 @@ Steuerung: Knöpfe antippen oder Tasten ← (klappt) und → (klappt nicht).
 
 ## Die Stationen
 
-1. **Start-Test:** Kann sich das Wort ändern? Wenn nicht, geht es in die Restekiste.
-2. **du-Test oder Tempus-Test:** Verb
-3. **Ding-Test oder Steiger-Test:** Adjektiv
-4. **Artikel-Test oder viele-Test:** Nomen
-5. **Nomen-Test:** passt es vor Bruder, Tasche und Eis? Dann Artikelwort, sonst Pronomen (mit Ersatzprobe)
+Alle Begriffe stammen aus der Rutschbahn-Vorlage.
 
-Die Reihenfolge ist fest: Die erste Station, an der eine Probe klappt, bestimmt das Becken.
+1. **Start:** veränderbar? Wenn nicht veränderbar, geht es in die „Restekiste“.
+2. **3er-Reihe Tempusprobe** oder **Person du___st:** Verb
+3. **steigerbar?** oder **Einsetzprobe der___Blins:** Adjektiv
+4. **Pluralprobe (viele-Test)** oder **der/die/das-Test (Artikelprobe):** Nomen
+5. **Artikel+Pronomen:** Kombinationstest ___Bruder/___Tasche/___Eis möglich, dann Artikelwörter, sonst Pronomen (mit Ersatzprobe)
+
+Die Reihenfolge ist fest: Die erste Station, an der eine Probe möglich ist, bestimmt das Becken. steigerbar? und die Einsetzprobe stehen in der Vorlage untereinander; im Spiel teilen sie sich eine Station mit zwei Reitern, weil beide ins Adjektiv-Becken führen, genauso wie Tempusprobe und Person beim Verb.
+
+## Gestaltung
+
+- Tusche-Strichzeichnung auf cremefarbenem Punktraster: schwarze Linien in gleicher Stärke, kurze Schraffurstriche für Volumen, alles hinter der Säule vollflächig schwarz.
+- Farbe nur, wo sie etwas bedeutet: Wortart-Farben in den Becken, Türkis für möglich, Orange für nicht möglich. An der aktiven Station sind genau die zwei möglichen Wege eingefärbt.
+- Die Wortkarte ist eine kleine Figur mit Augen und einem winkenden Arm. Auf der Rückseite der Wendel rutscht sie hinter der Säule entlang.
+- Kontraste der Knöpfe (Schrift zu Hintergrund): möglich 10,5:1, nicht möglich 7,1:1, Weiter 12,9:1, Level- und Menüknöpfe 17,2:1. Becken und gefärbte Probenkarte mindestens 6,6:1.
+- Die frühere Neon-Pixel-Version liegt im Branch `neon-version`.
 
 ## Didaktische Entscheidungen
 
 - 102 Beispielwörter: je 23 Verben, Adjektive und Nomen, 8 Artikelwörter, 4 Pronomen und 21 Wörter für die Restekiste. Jede Runde zieht 10 davon.
-- Pronomen sind die Schwachstelle des Modells: Fast jedes Pronomen hat eine Form, die vor Nomen klappt (wir → unser Bruder, sie → ihr Bruder). „ich“ und „er“ spielen in allen Leveln mit, „du“ und „sie“ nur in Level 1, wo die Probe fertig angezeigt wird. „es“ fehlt bewusst: In „Es schneit“ lässt es sich weder ersetzen noch verändern.
+- Pronomen sind die Schwachstelle des Modells: Fast jedes Pronomen hat eine Form, die vor Nomen passt (wir → unser Bruder, sie → ihr Bruder). „ich“ und „er“ spielen in allen Leveln mit, „du“ und „sie“ nur in Level 1, wo die Probe fertig angezeigt wird. „es“ fehlt bewusst: In „Es schneit“ lässt es sich weder ersetzen noch verändern.
 - Die Beispielwörter sind so gewählt, dass jede Probe eindeutig ausgeht, auch wenn die Kinder die Formen selbst bilden. Aussortiert sind zum Beispiel „jemand“ (jemandes Eis), „sie“ (ihr Bruder), „unten“ (untere), „schön“ (schönen, geschönt) oder „Buch“ (du buchst).
-- Der Ding-Test ersetzt das Kunstwort „Blins“ aus dem Original.
-- Nach dem Landen färbt sich die Probenkarte in der Wortart-Farbe und zeigt, welche Probe entschieden hat (zum Beispiel „Artikel-Test: die Banane klappt“). In Level 1 und 2 geht es erst mit „Weiter“ weiter, die Kinder bestimmen das Tempo. In Level 3 geht es nach gut vier Sekunden automatisch weiter.
-- Zwei Proben pro Station stehen als Reiter nebeneinander, welche zuerst gezeigt wird, entscheidet der Zufall.
+- Die Einsetzprobe nutzt wie die Vorlage das Fantasiewort „Blins“. Weil es kein echtes Nomen ist, zählt nur, ob das Wort in die Lücke passt. Die Probenkarte sagt dazu: „Blins ist ein Fantasiewort.“
+- Nach dem Landen färbt sich die Probenkarte in der Wortart-Farbe und zeigt, welche Probe entschieden hat (zum Beispiel „der/die/das-Test → die Banane ist möglich“). In Level 1 und 2 geht es erst mit „Weiter“ weiter, die Kinder bestimmen das Tempo. In Level 3 geht es nach gut vier Sekunden automatisch weiter.
+- Zwei Proben pro Station stehen als Reiter nebeneinander, in der Reihenfolge der Vorlage. Welche zuerst ausgewählt ist, entscheidet der Zufall.
 - Vorlesen per Lautsprecher-Knopf, automatisches Vorlesen und Spielgeräusche sind beim Start aus und lassen sich oben rechts einschalten. Wie die Stimme klingt, hängt vom Gerät ab.
-- Farben haben je eine Aufgabe: Wortart-Farben nur in den Becken, Cyan und Orange nur für ✓ und ✗. Nichts blinkt öfter als dreimal pro Sekunde, und „Bewegung reduzieren“ wird respektiert.
+- Nichts blinkt öfter als dreimal pro Sekunde, und „Bewegung reduzieren“ wird respektiert.
 
 ## Grundlage
 
