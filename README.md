@@ -40,6 +40,7 @@ Im Menü gibt es neben den drei Leveln „Eigene Wörter“. Dort tippen Kinder 
 - **Groß und klein:** „hund“ → „Meinst du „Hund“? Nomen schreibt man groß.“
 - **Grundform:** „läuft“ oder „größer“ → „Meinst du die Grundform „laufen“ / „groß“?“
 - **Unbekannte Wörter:** Findet das Spiel nichts Passendes, sagt es das und bittet um ein anderes Wort.
+- **Schimpfwörter:** Schimpfwörter, obszöne und abwertende Wörter sind gesperrt, auch in Formen und Zusammensetzungen (gefickt, Hurensohn, supergeil). Das Spiel antwortet darauf nur „kenne ich leider nicht“ und schlägt nichts vor. Die Sperrliste steht als Prüfsummen in `lexikon.js`, nicht im Klartext. Neutrale Wörter wie schwul, Jude, behindert oder Opfer bleiben drin, auch wenn sie auf dem Schulhof als Schimpfwort benutzt werden.
 - Die Wortart wird nicht angezeigt, die finden die Kinder auf der Rutsche heraus.
 
 ## Nicht ganz eindeutig

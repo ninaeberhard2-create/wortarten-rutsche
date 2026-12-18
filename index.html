@@ -957,7 +957,7 @@ function parseLex(d){
   const lw=w.toLowerCase();if(!low.has(lw))low.set(lw,[]);if(!low.get(lw).includes(w))low.get(lw).push(w);
   const fs=f[1]==='V'?[f[2],f[3],f[4],f[5],f[6]]:f[1]==='A'?[f[2],f[3],f[4],f[4]&&f[4].replace(/n$/,'')]:f[1]==='N'?[f[3],f[4]]:[];
   for(const x of fs){if(!x||x.includes(' '))continue;const k=x.toLowerCase();if(k!==lw&&!forms.has(k))forms.set(k,w)}}
- return {ex,low,forms,words,fw:words.map(fold),note:d.N||{}};
+ return {ex,low,forms,words,fw:words.map(fold),note:d.N||{},bx:new Set((d.X||'').split(' ')),by:new Set((d.Y||'').split(' '))};
 }
 function loadLex(cb){
  if(LX)return cb(true);
@@ -978,7 +978,16 @@ function fuzzy(t,n){
  for(let i=0;i<LX.words.length;i++){const d=dist(f,LX.fw[i],max);if(d<=max)out.push([d,i])}
  out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return out.filter(x=>x[0]===out[0][0]).slice(0,n).map(x=>LX.words[x[1]]);
 }
+/* Sperrliste: Schimpfwörter, obszöne und abwertende Wörter (nur Prüfsummen in lexikon.js) */
+function hsh(s){let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(36)}
+function isBad(t){
+ const f=fold(t);if(LX.bx.has(hsh(f)))return true;
+ for(let i=0;i<f.length;i++)for(let l=4;l<=10&&i+l<=f.length;l++){const s=f.substr(i,l);if(!LX.by.has(hsh(s)))continue;
+  if(s==='arsch'&&i>0&&!f.slice(0,i).endsWith('ver'))continue;if(s==='hure'&&i>0&&f[i-1]==='c')continue;return true}
+ return false;
+}
 function lookup(t){
+ if(isBad(t))return {sug:[]};
  if(LX.ex.has(t))return {ok:t};
  const low=t.toLowerCase(),sug=[],add=(w,why)=>{if(w&&!sug.some(s=>s.w===w))sug.push({w,why})};
  (LX.low.get(low)||[]).forEach(w=>add(w,w[0]!==w[0].toLowerCase()?'gross':'klein'));
@@ -1123,7 +1132,7 @@ function start(d){
   showIntro();
  }
 }
-if(/[?&]test/.test(location.search))window.__wr={get S(){return S},right,busy:()=>busy,W,META,lookup:t=>LX?lookup(t):null,classify:w=>LX?classify(w):null,own:()=>OWN};
+if(/[?&]test/.test(location.search))window.__wr={isBad:t=>isBad(t),get S(){return S},right,busy:()=>busy,W,META,lookup:t=>LX?lookup(t):null,classify:w=>LX?classify(w):null,own:()=>OWN};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
