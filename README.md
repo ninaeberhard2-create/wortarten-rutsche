@@ -44,7 +44,7 @@ Im Menü gibt es neben den drei Leveln „Eigene Wörter“. Dort tippen Kinder 
 
 ## Nicht ganz eindeutig
 
-Ist ein Wort nicht ganz eindeutig, steht beim Rutschen ein gelber Hinweis in der Probenkarte, sonst nicht. Beispiele: „sein“ kann auch Artikelwort sein (sein Bruder), „jeder“ ist allein ein Pronomen (Jeder lacht.), „oft“ lässt sich steigern und gehört trotzdem in die Restekiste, „Milch“ verändert sich kaum und ist trotzdem ein Nomen. Ist eine Probe bei einem Wort gar nicht möglich (zum Beispiel steigerbar? bei „tot“), ist dieser Reiter gesperrt.
+Ist ein eigenes Wort nicht ganz eindeutig, steht beim Rutschen ein gelber Hinweis in der Probenkarte, sonst nicht. Beispiele: „bitte“ kann auch ein Verb sein (ich bitte, bittend) oder großgeschrieben ein Nomen (die Bitte), bei „jetzt“ ist „jetzig“ (der jetzige Zeitpunkt) ein anderes Wort, „sein“ kann auch Artikelwort sein (sein Bruder), „jeder“ ist allein ein Pronomen (Jeder lacht.), „oft“ lässt sich steigern und gehört trotzdem in die Restekiste. Ist eine Probe bei einem Wort gar nicht möglich (zum Beispiel steigerbar? bei „tot“), ist dieser Reiter gesperrt. Die 500 eingebauten Wörter brauchen keinen Hinweis.
 
 ## Gestaltung
 
@@ -56,7 +56,7 @@ Ist ein Wort nicht ganz eindeutig, steht beim Rutschen ein gelber Hinweis in der
 
 ## Didaktische Entscheidungen
 
-- 500 eingebaute Wörter: 130 Verben, 123 Adjektive, 138 Nomen, 8 Artikelwörter, 11 Pronomen und 90 Wörter für die Restekiste. Jede Runde zieht 10 davon. Die Wörter über die ersten 102 hinaus sind automatisch geprüft: Keine Probe, die „nicht möglich“ sein soll, ergibt zufällig ein echtes Wort (zum Beispiel fällt „Fisch“ raus, weil es „du fischst“ gibt, und „Kind“, weil „Kinder“ wie eine Steigerung aussieht).
+- 500 eingebaute Wörter: 133 Verben, 121 Adjektive, 141 Nomen, 4 Artikelwörter, 11 Pronomen und 90 Wörter für die Restekiste. Jede Runde zieht 10 davon. Alle 500 sind automatisch geprüft und eindeutig: Keine Probe, die „nicht möglich“ sein soll, ergibt zufällig ein echtes Wort (zum Beispiel fällt „Fisch“ raus, weil es „du fischst“ gibt, und „Kind“, weil „Kinder“ wie eine Steigerung aussieht). Kein Wort hat eine zweite Lesart: keine gleiche Schreibung in einer anderen Wortart, keine Form eines anderen Worts, kein verwandtes Wort, das wie eine Form aussieht. Deshalb fehlen zum Beispiel „jetzt“ (der jetzige Zeitpunkt), „heute“, „sehr“ (mehr, am meisten), „jeder“ (Jeder lacht.), „er“ (Du erst!), „Tisch“ (du tischst auf) und „wütend“ (von wüten). Bei „dein“, „kein“ und „unser“ ist der Reiter steigerbar? gesperrt, weil es „deiner“, „keiner“ und „unserer“ als eigene Wörter gibt.
 - Pronomen sind die Schwachstelle des Modells: Fast jedes Pronomen hat eine Form, die vor Nomen passt (wir → unser Bruder, sie → ihr Bruder). „ich“ und „er“ spielen in allen Leveln mit, „du“ und „sie“ nur in Level 1, wo die Probe fertig angezeigt wird. „es“ fehlt bewusst: In „Es schneit“ lässt es sich weder ersetzen noch verändern.
 - Die Beispielwörter sind so gewählt, dass jede Probe eindeutig ausgeht, auch wenn die Kinder die Formen selbst bilden. Aussortiert sind zum Beispiel „jemand“ (jemandes Eis), „sie“ (ihr Bruder), „unten“ (untere), „schön“ (schönen, geschönt) oder „Buch“ (du buchst).
 - Die Einsetzprobe nutzt wie die Vorlage das Fantasiewort „Blins“. Weil es kein echtes Nomen ist, zählt nur, ob das Wort in die Lücke passt. Die Probenkarte sagt dazu: „Blins ist ein Fantasiewort.“
