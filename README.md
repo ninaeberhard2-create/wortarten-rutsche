@@ -32,6 +32,20 @@ Alle Begriffe stammen aus der Rutschbahn-Vorlage.
 
 Die Reihenfolge ist fest: Die erste Station, an der eine Probe möglich ist, bestimmt das Becken. steigerbar? und die Einsetzprobe stehen in der Vorlage untereinander; im Spiel teilen sie sich eine Station mit zwei Reitern, weil beide ins Adjektiv-Becken führen, genauso wie Tempusprobe und Person beim Verb.
 
+## Eigene Wörter
+
+Im Menü gibt es neben den drei Leveln „Eigene Wörter“. Dort tippen Kinder oder Lehrkräfte bis zu 20 Wörter ein, einzeln oder mit Komma getrennt, und wählen ein Level. Die Liste bleibt auf dem Gerät gespeichert.
+
+- **Tippfehler:** Kennt das Spiel ein Wort nicht, fragt es „Meinst du …?“ und bietet die passenden Wörter zum Antippen an, zum Beispiel „Elefannt“ → „Elefant“, „schoen“ → „schön“.
+- **Groß und klein:** „hund“ → „Meinst du „Hund“? Nomen schreibt man groß.“
+- **Grundform:** „läuft“ oder „größer“ → „Meinst du die Grundform „laufen“ / „groß“?“
+- **Unbekannte Wörter:** Findet das Spiel nichts Passendes, sagt es das und bittet um ein anderes Wort.
+- Die Wortart wird nicht angezeigt, die finden die Kinder auf der Rutsche heraus.
+
+## Nicht ganz eindeutig
+
+Ist ein Wort nicht ganz eindeutig, steht beim Rutschen ein gelber Hinweis in der Probenkarte, sonst nicht. Beispiele: „sein“ kann auch Artikelwort sein (sein Bruder), „jeder“ ist allein ein Pronomen (Jeder lacht.), „oft“ lässt sich steigern und gehört trotzdem in die Restekiste, „Milch“ verändert sich kaum und ist trotzdem ein Nomen. Ist eine Probe bei einem Wort gar nicht möglich (zum Beispiel steigerbar? bei „tot“), ist dieser Reiter gesperrt.
+
 ## Gestaltung
 
 - Tusche-Strichzeichnung auf cremefarbenem Punktraster: schwarze Linien in gleicher Stärke, kurze Schraffurstriche für Volumen, alles hinter der Säule vollflächig schwarz.
@@ -42,7 +56,7 @@ Die Reihenfolge ist fest: Die erste Station, an der eine Probe möglich ist, bes
 
 ## Didaktische Entscheidungen
 
-- 102 Beispielwörter: je 23 Verben, Adjektive und Nomen, 8 Artikelwörter, 4 Pronomen und 21 Wörter für die Restekiste. Jede Runde zieht 10 davon.
+- 500 eingebaute Wörter: 130 Verben, 123 Adjektive, 138 Nomen, 8 Artikelwörter, 11 Pronomen und 90 Wörter für die Restekiste. Jede Runde zieht 10 davon. Die Wörter über die ersten 102 hinaus sind automatisch geprüft: Keine Probe, die „nicht möglich“ sein soll, ergibt zufällig ein echtes Wort (zum Beispiel fällt „Fisch“ raus, weil es „du fischst“ gibt, und „Kind“, weil „Kinder“ wie eine Steigerung aussieht).
 - Pronomen sind die Schwachstelle des Modells: Fast jedes Pronomen hat eine Form, die vor Nomen passt (wir → unser Bruder, sie → ihr Bruder). „ich“ und „er“ spielen in allen Leveln mit, „du“ und „sie“ nur in Level 1, wo die Probe fertig angezeigt wird. „es“ fehlt bewusst: In „Es schneit“ lässt es sich weder ersetzen noch verändern.
 - Die Beispielwörter sind so gewählt, dass jede Probe eindeutig ausgeht, auch wenn die Kinder die Formen selbst bilden. Aussortiert sind zum Beispiel „jemand“ (jemandes Eis), „sie“ (ihr Bruder), „unten“ (untere), „schön“ (schönen, geschönt) oder „Buch“ (du buchst).
 - Die Einsetzprobe nutzt wie die Vorlage das Fantasiewort „Blins“. Weil es kein echtes Nomen ist, zählt nur, ob das Wort in die Lücke passt. Die Probenkarte sagt dazu: „Blins ist ein Fantasiewort.“
@@ -52,6 +66,10 @@ Die Reihenfolge ist fest: Die erste Station, an der eine Probe möglich ist, bes
 - Vorgelesen wird Deutsch, mit einem eigenen Sprechtext ohne Pfeile, Lücken und Zeichen (zum Beispiel „Dreier-Reihe“ statt „3er-Reihe“). Mit der Browser-Stimme wählt das Spiel die beste installierte deutsche Stimme, bevorzugt erweiterte oder natürliche Stimmen, und meidet Spaß-Stimmen.
 - Wer mehrere Wörter ohne Fehler sortiert, bekommt Bonuspunkte. Bei 3, 5 und 10 richtig hintereinander erscheint ein kurzer Hinweis auf der Karte; er wird nicht vorgelesen.
 - Nichts blinkt öfter als dreimal pro Sekunde, und „Bewegung reduzieren“ wird respektiert.
+
+## Wortliste und Lizenz
+
+Die Wortliste für eigene Wörter (`lexikon.js`, rund 9.500 Wörter mit ihren Formen) stammt aus german-pos-dict (languagetool-org), über die npm-Pakete german-verbs-dict, german-adjectives-dict und german-words-dict (RosaeNLG), ursprünglich Morphy (Wolfgang Lezius), erweitert von korrekturen.de. Die Häufigkeiten kommen aus wordfreq (Robyn Speer). Ergänzt um handgeschriebene Artikelwörter, Pronomen, Restekiste-Wörter und Hinweise. `lexikon.js` steht deshalb unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Grundlage
 

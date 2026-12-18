@@ -42,13 +42,23 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outli
 <button id="L1"><span class="n px">L1<br>●○○</span><b>Level 1</b><small>Mit Vorschlägen · ohne Timer</small></button>
 <button id="L2"><span class="n px">L2<br>●●○</span><b>Level 2</b><small>Ohne Vorschläge · ohne Timer</small></button>
 <button id="L3"><span class="n px">L3<br>●●●</span><b>Level 3</b><small>Ohne Vorschläge · mit Timer</small></button>
+<button id="LO"><span class="n px" aria-hidden="true">✎</span><b>Eigene Wörter</b><small>Gib deine eigenen Wörter ein</small></button>
 </div>
 </div>
 <div class="card" id="oE" hidden>
 <h2 class="px" id="eh">Runde geschafft!</h2>
 <p id="es"></p>
 <div class="sum" id="esum"></div>
-<div class="go"><button class="p1" id="en">Nächste Runde</button><button class="p2" id="em">Menü</button></div>
+<div class="go"><button class="p1" id="en">Nächste Runde</button><button class="p2" id="ew" hidden>Wörter ändern</button><button class="p2" id="em">Menü</button></div>
+</div>
+<div class="card own" id="oW" hidden>
+<h2 class="px">Eigene Wörter</h2>
+<p>Schreib ein Wort und drück Enter. Mehrere Wörter trennst du mit Komma.</p>
+<form class="wf" id="wf" autocomplete="off"><input id="wi" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" aria-label="Wort eingeben" placeholder="z. B. Hund, laufen, schön" enterkeyhint="done"><button type="submit" class="add">Dazu</button></form>
+<div class="wsug" id="wsug" aria-live="polite"></div>
+<div class="wl" id="wl" aria-label="Deine Wörter"></div>
+<div class="wlv" role="radiogroup" aria-label="Level"><button type="button" role="radio" data-l="1">Level 1</button><button type="button" role="radio" data-l="2">Level 2</button><button type="button" role="radio" data-l="3">Level 3</button></div>
+<div class="go"><button class="p1" id="wgo" disabled>Los!</button><button class="p2" id="wback">Zurück</button></div>
 </div>
 </div>
 <div class="intro" id="intro" role="button" tabindex="0" aria-label="Wortarten-Rutsche. Tippen zum Starten.">
@@ -130,6 +140,26 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 .sum{display:grid;gap:6px;margin:0 0 14px;text-align:left;max-height:190px;overflow:auto}
 .sum div{display:flex;gap:8px;align-items:baseline;font-size:15px}
 .sum i{font-style:normal;font-weight:700;padding:1px 8px;flex:none;font-size:13px;border:2px solid var(--ink);border-radius:8px}
+.lvl #LO{border-style:dashed}
+.own .wf{display:flex;gap:8px;margin:0 0 10px}
+.own input{flex:1;min-width:0;font:inherit;font-size:18px;padding:9px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+.own input:focus{outline:3px solid var(--ink);outline-offset:2px}
+.own .add{flex:none;border:3px solid var(--ink);border-radius:12px;background:var(--hi);font-weight:700;font-size:16px;padding:0 14px;box-shadow:3px 3px 0 var(--ink)}
+.own .add:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.wsug{text-align:left}
+.wsug p{margin:0 0 8px;font-size:15px;line-height:1.4}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.sugs button{border:3px solid var(--ink);border-radius:999px;background:var(--yes);font-weight:700;font-size:16px;padding:6px 14px;min-height:44px}
+.sugs button.no{background:var(--cream)}
+.wl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;max-height:150px;overflow:auto;text-align:left}
+.wl .chip{display:inline-flex;align-items:center;gap:2px;border:2.5px solid var(--ink);border-radius:999px;padding:1px 2px 1px 12px;font-weight:700;font-size:16px;background:#fff}
+.wl .chip button{border:0;background:none;font-size:22px;line-height:1;width:34px;height:34px;border-radius:50%;padding:0}
+.wempty{margin:0;font-size:15px;color:var(--soft)}
+.wlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.wlv button{min-height:44px;border:3px solid var(--ink);border-radius:12px;background:var(--cream);font-weight:700;font-size:15px}
+.wlv button[aria-checked=true]{background:var(--ink);color:var(--cream)}
+.go button:disabled{opacity:.45;box-shadow:0 0 0 var(--ink);cursor:default}
+.go button[hidden]{display:none}
 </style>
 <section class="screen" id="scr" aria-label="Spielfeld">
 <div class="hud"><span>Punkte <b class="px" id="sc">0</b></span><span><b class="px" id="st">Level 1</b><span class="rd"> · Runde <b class="px" id="lv">1</b></span></span><span id="hp">♥♥♥</span><span class="rk">Rekord <b class="px" id="hi">0</b></span>
@@ -143,7 +173,7 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 
 <style>
 .panel{flex:none;margin-top:10px}
-.probe{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:8px 12px 10px;height:clamp(140px,24svh,230px);overflow:auto}
+.probe{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:8px 12px 10px;height:auto;min-height:clamp(140px,24svh,230px);max-height:min(46svh,400px);overflow:auto}
 .probe.landed{background:var(--lc)}
 .probe.landed .gn{color:var(--ink)}
 .probe.landed .gq{font-weight:700}
@@ -170,6 +200,9 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 #say[hidden],.hb button[hidden]{display:none}
 @media(max-width:600px){#full{display:none}}
 .vh{margin:8px 0 0 2px;font-size:15px;line-height:1.35;border-left:6px solid var(--no);padding-left:9px}
+.amb{margin:8px 0 0 2px;font-size:15px;line-height:1.35;background:#FFF1B8;border:2px solid var(--ink);border-radius:10px;padding:5px 10px}
+.amb[hidden]{display:none}
+.tabs button:disabled{opacity:.45;border-style:dashed}
 .vh[hidden]{display:none}
 .gn[hidden]{display:none}
 .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
@@ -191,6 +224,7 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
 <p class="gq" id="gq">Ist das Wort veränderbar? Gibt es diese Form?</p>
 <div class="pr"><div><span id="pt">Hund → Hunde</span><span id="pw" hidden>Dein Wort: <b id="pww"></b></span></div><button id="say" aria-label="Probe vorlesen" title="Vorlesen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
 <p class="vh" id="vh" hidden>Vorlesen klappt auf diesem Gerät gerade nicht. Prüfe den Ton und den Lautlos-Schalter oder öffne das Spiel im Browser.</p>
+<p class="amb" id="amb" hidden></p>
 <div class="fb" id="fb" aria-live="polite"><span id="fbt"></span></div>
 </div>
 <div class="btns" id="btns">
@@ -228,7 +262,7 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
  .tm{grid-area:t;border:3px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:clamp(8px,1.2vh,14px)}
  .hud>span{flex:none}
  .panel{grid-area:p;margin-top:0;display:flex;flex-direction:column;min-height:0}
- .probe{flex:1 1 auto;height:auto;min-height:0;display:flex;flex-direction:column;padding:clamp(12px,2.2vh,30px) clamp(14px,1.8vw,36px);border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
+ .probe{flex:1 1 auto;height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding:clamp(12px,2.2vh,30px) clamp(14px,1.8vw,36px);border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
  .gn{font-size:clamp(15px,min(1.3vw,2.2vh),26px);margin-bottom:.5em}
  .gq{font-size:clamp(17px,min(1.7vw,2.8vh),32px)}
  .pr{flex:1 1 auto;align-items:center;margin-top:clamp(6px,1.4vh,20px)}
@@ -237,6 +271,11 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
  #say{width:clamp(48px,7vh,80px);height:clamp(48px,7vh,80px);border-radius:16px}
  #say svg{width:52%;height:52%}
  .vh{font-size:clamp(15px,1.3vw,24px)}
+ .amb{font-size:clamp(15px,min(1.4vw,2.3vh),26px);border-radius:14px;padding:.35em .7em}
+ .own input{font-size:clamp(18px,min(1.6vw,2.6vh),30px)}
+ .own .add,.sugs button,.wl .chip,.wlv button{font-size:clamp(15px,min(1.4vw,2.3vh),26px)}
+ .wsug p,.wempty{font-size:clamp(15px,min(1.3vw,2.2vh),24px)}
+ .wl{max-height:24vh}
  .fb{font-size:clamp(16px,min(1.6vw,2.6vh),30px);min-height:clamp(30px,4.5vh,54px)}
  .tabs{margin-bottom:clamp(8px,1.4vh,18px)}
  .tabs div{gap:clamp(8px,1vw,16px)}
@@ -309,6 +348,9 @@ svg .ilab{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--
  .lvl small{font-size:13px}
  .lvl .n{font-size:12px}
  .go button{min-height:44px;font-size:15px}
+ .amb{font-size:13px;margin-top:4px;padding:3px 8px}
+ .wl{max-height:90px}
+ .wsug p{font-size:14px}
  .intro{padding:12px 20px;row-gap:10px;border-radius:15px}
  .intro .it{font-size:clamp(28px,6vw,56px)}
  .intro .tap{font-size:15px}
@@ -531,8 +573,26 @@ const POOL={V:'Verb',A:'Adjektiv',N:'Nomen',B:'Artikelwörter',P:'Pronomen',R:'�
 const COL={V:'#FF6B6B',A:'#46D98A',N:'#6E98FF',B:'#B5D8FF',P:'#C4A2FF',R:'#DCD8CC'};
 const EX={V:1,A:2,N:3,B:4,P:4,R:0};
 const MIX={V:2,A:2,N:2,B:1,P:1,R:2};
+const WX="arbeiten|V|arbeitest|arbeite|arbeitet|arbeitete|gearbeitet|h\nbacken|V|backst|backe|backt|backte|gebacken|h\nbaden|V|badest|bade|badet|badete|gebadet|h\nbasteln|V|bastelst|bastle|bastelt|bastelte|gebastelt|h\nbellen|V|bellst|belle|bellt|bellte|gebellt|h\nbitten|V|bittest|bitte|bittet|bat|gebeten|h\nblasen|V|bläst|blase|bläst|blies|geblasen|h\nblühen|V|blühst|blühe|blüht|blühte|geblüht|h\nbrennen|V|brennst|brenne|brennt|brannte|gebrannt|h\nbringen|V|bringst|bringe|bringt|brachte|gebracht|h\nbrauchen|V|brauchst|brauche|braucht|brauchte|gebraucht|h\ndenken|V|denkst|denke|denkt|dachte|gedacht|h\ndrehen|V|drehst|drehe|dreht|drehte|gedreht|h\ndrücken|V|drückst|drücke|drückt|drückte|gedrückt|h\nduschen|V|duschst|dusche|duscht|duschte|geduscht|h\nerzählen|V|erzählst|erzähle|erzählt|erzählte|erzählt|h\nfallen|V|fällst|falle|fällt|fiel|gefallen|s\nfangen|V|fängst|fange|fängt|fing|gefangen|h\nfeiern|V|feierst|feiere|feiert|feierte|gefeiert|h\nfinden|V|findest|finde|findet|fand|gefunden|h\nfliegen|V|fliegst|fliege|fliegt|flog|geflogen|s\nfressen|V|frisst|fresse|frisst|fraß|gefressen|h\nfrieren|V|frierst|friere|friert|fror|gefroren|h\ngeben|V|gibst|gebe|gibt|gab|gegeben|h\ngehen|V|gehst|gehe|geht|ging|gegangen|s\ngewinnen|V|gewinnst|gewinne|gewinnt|gewann|gewonnen|h\ngießen|V|gießt|gieße|gießt|goss|gegossen|h\nglauben|V|glaubst|glaube|glaubt|glaubte|geglaubt|h\ngraben|V|gräbst|grabe|gräbt|grub|gegraben|h\ngreifen|V|greifst|greife|greift|griff|gegriffen|h\ngrüßen|V|grüßt|grüße|grüßt|grüßte|gegrüßt|h\nhalten|V|hältst|halte|hält|hielt|gehalten|h\nhängen|V|hängst|hänge|hängt|hing|gehangen|h\nheben|V|hebst|hebe|hebt|hob|gehoben|h\nheißen|V|heißt|heiße|heißt|hieß|geheißen|h\nholen|V|holst|hole|holt|holte|geholt|h\nhören|V|hörst|höre|hört|hörte|gehört|h\nhüpfen|V|hüpfst|hüpfe|hüpft|hüpfte|gehüpft|s\njubeln|V|jubelst|juble|jubelt|jubelte|gejubelt|h\nkämmen|V|kämmst|kämme|kämmt|kämmte|gekämmt|h\nkämpfen|V|kämpfst|kämpfe|kämpft|kämpfte|gekämpft|h\nkennen|V|kennst|kenne|kennt|kannte|gekannt|h\nklatschen|V|klatschst|klatsche|klatscht|klatschte|geklatscht|h\nklettern|V|kletterst|klettere|klettert|kletterte|geklettert|s\nklingeln|V|klingelst|klingle|klingelt|klingelte|geklingelt|h\nkommen|V|kommst|komme|kommt|kam|gekommen|s\nkriechen|V|kriechst|krieche|kriecht|kroch|gekrochen|s\nlächeln|V|lächelst|lächle|lächelt|lächelte|gelächelt|h\nlegen|V|legst|lege|legt|legte|gelegt|h\nleihen|V|leihst|leihe|leiht|lieh|geliehen|h\nliegen|V|liegst|liege|liegt|lag|gelegen|h\nlügen|V|lügst|lüge|lügt|log|gelogen|h\nmachen|V|machst|mache|macht|machte|gemacht|h\nmessen|V|misst|messe|misst|maß|gemessen|h\nnähen|V|nähst|nähe|näht|nähte|genäht|h\nnehmen|V|nimmst|nehme|nimmt|nahm|genommen|h\nöffnen|V|öffnest|öffne|öffnet|öffnete|geöffnet|h\npacken|V|packst|packe|packt|packte|gepackt|h\npfeifen|V|pfeifst|pfeife|pfeift|pfiff|gepfiffen|h\npflanzen|V|pflanzt|pflanze|pflanzt|pflanzte|gepflanzt|h\nputzen|V|putzt|putze|putzt|putzte|geputzt|h\nrechnen|V|rechnest|rechne|rechnet|rechnete|gerechnet|h\nreden|V|redest|rede|redet|redete|geredet|h\nreiten|V|reitest|reite|reitet|ritt|geritten|s\nrennen|V|rennst|renne|rennt|rannte|gerannt|s\nriechen|V|riechst|rieche|riecht|roch|gerochen|h\nrutschen|V|rutscht|rutsche|rutscht|rutschte|gerutscht|s\nsagen|V|sagst|sage|sagt|sagte|gesagt|h\nsammeln|V|sammelst|sammle|sammelt|sammelte|gesammelt|h\nschauen|V|schaust|schaue|schaut|schaute|geschaut|h\nschenken|V|schenkst|schenke|schenkt|schenkte|geschenkt|h\nschieben|V|schiebst|schiebe|schiebt|schob|geschoben|h\nschließen|V|schließt|schließe|schließt|schloss|geschlossen|h\nschmecken|V|schmeckst|schmecke|schmeckt|schmeckte|geschmeckt|h\nschneiden|V|schneidest|schneide|schneidet|schnitt|geschnitten|h\nschreien|V|schreist|schreie|schreit|schrie|geschrien|h\nschütteln|V|schüttelst|schüttle|schüttelt|schüttelte|geschüttelt|h\nschweigen|V|schweigst|schweige|schweigt|schwieg|geschwiegen|h\nsegeln|V|segelst|segle|segelt|segelte|gesegelt|s\nsitzen|V|sitzt|sitze|sitzt|saß|gesessen|h\nsparen|V|sparst|spare|spart|sparte|gespart|h\nsprechen|V|sprichst|spreche|spricht|sprach|gesprochen|h\nspülen|V|spülst|spüle|spült|spülte|gespült|h\nstehen|V|stehst|stehe|steht|stand|gestanden|h\nsteigen|V|steigst|steige|steigt|stieg|gestiegen|s\nstellen|V|stellst|stelle|stellt|stellte|gestellt|h\nstoßen|V|stößt|stoße|stößt|stieß|gestoßen|h\nstreiten|V|streitest|streite|streitet|stritt|gestritten|h\nsuchen|V|suchst|suche|sucht|suchte|gesucht|h\ntauchen|V|tauchst|tauche|taucht|tauchte|getaucht|s\nteilen|V|teilst|teile|teilt|teilte|geteilt|h\ntragen|V|trägst|trage|trägt|trug|getragen|h\nträumen|V|träumst|träume|träumt|träumte|geträumt|h\ntreffen|V|triffst|treffe|trifft|traf|getroffen|h\nturnen|V|turnst|turne|turnt|turnte|geturnt|h\nüben|V|übst|übe|übt|übte|geübt|h\nverstecken|V|versteckst|verstecke|versteckt|versteckte|versteckt|h\nwachsen|V|wächst|wachse|wächst|wuchs|gewachst|s\nwählen|V|wählst|wähle|wählt|wählte|gewählt|h\nwandern|V|wanderst|wandere|wandert|wanderte|gewandert|s\nwarten|V|wartest|warte|wartet|wartete|gewartet|h\nwaschen|V|wäschst|wasche|wäscht|wusch|gewaschen|h\nweinen|V|weinst|weine|weint|weinte|geweint|h\nwerfen|V|wirfst|werfe|wirft|warf|geworfen|h\nwinken|V|winkst|winke|winkt|winkte|gewinkt|h\nwischen|V|wischst|wische|wischt|wischte|gewischt|h\nwohnen|V|wohnst|wohne|wohnt|wohnte|gewohnt|h\nblau|A|blaue|blauer|blauesten\nblind|A|blinde|blinder|blindesten\nbitter|A|bittere|bitterer|bittersten\nböse|A|böse|böser|bösesten\nbraun|A|braune|brauner|braunsten\ndick|A|dicke|dicker|dicksten\ndumm|A|dumme|dümmer|dümmsten\neckig|A|eckige|eckiger|eckigsten\nfalsch|A|falsche|falscher|falschesten\nfein|A|feine|feiner|feinsten\nflink|A|flinke|flinker|flinksten\nfremd|A|fremde|fremder|fremdesten\nfrüh|A|frühe|früher|frühesten\ngefährlich|A|gefährliche|gefährlicher|gefährlichsten\ngelb|A|gelbe|gelber|gelbsten\ngemein|A|gemeine|gemeiner|gemeinsten\nglatt|A|glatte|glatter|glattesten\ngrün|A|grüne|grüner|grünsten\ngut|A|gute|besser|besten\nhart|A|harte|härter|härtesten\nhässlich|A|hässliche|hässlicher|hässlichsten\nhilfsbereit|A|hilfsbereite|hilfsbereiter|hilfsbereitesten\nhübsch|A|hübsche|hübscher|hübschesten\nhungrig|A|hungrige|hungriger|hungrigsten\njung|A|junge|jünger|jüngsten\nkalt|A|kalte|kälter|kältesten\nklug|A|kluge|klüger|klügsten\nknusprig|A|knusprige|knuspriger|knusprigsten\nkomisch|A|komische|komischer|komischsten\nkurz|A|kurze|kürzer|kürzesten\nlangweilig|A|langweilige|langweiliger|langweiligsten\nleise|A|leise|leiser|leisesten\nlecker|A|leckere|leckerer|leckersten\nmild|A|milde|milder|mildesten\nmodern|A|moderne|moderner|modernsten\nnass|A|nasse|nasser|nassesten\nnah|A|nahe|näher|nächsten\nneugierig|A|neugierige|neugieriger|neugierigsten\nniedlich|A|niedliche|niedlicher|niedlichsten\nnützlich|A|nützliche|nützlicher|nützlichsten\noffen|A|offene|offener|offensten\nordentlich|A|ordentliche|ordentlicher|ordentlichsten\npeinlich|A|peinliche|peinlicher|peinlichsten\nrein|A|reine|reiner|reinsten\nrichtig|A|richtige|richtiger|richtigsten\nroh|A|rohe|roher|rohesten\nsauber|A|saubere|sauberer|saubersten\nscharf|A|scharfe|schärfer|schärfsten\nschlank|A|schlanke|schlanker|schlanksten\nschlau|A|schlaue|schlauer|schlauesten\nschlecht|A|schlechte|schlechter|schlechtesten\nschmal|A|schmale|schmaler|schmalsten\nschmutzig|A|schmutzige|schmutziger|schmutzigsten\nschwach|A|schwache|schwächer|schwächsten\nschwarz|A|schwarze|schwärzer|schwärzesten\nsonnig|A|sonnige|sonniger|sonnigsten\nspannend|A|spannende|spannender|spannendsten\nspät|A|späte|später|spätesten\nstark|A|starke|stärker|stärksten\nsteil|A|steile|steiler|steilsten\nstolz|A|stolze|stolzer|stolzesten\ntapfer|A|tapfere|tapferer|tapfersten\ntief|A|tiefe|tiefer|tiefsten\ntreu|A|treue|treuer|treuesten\ntrocken|A|trockene|trockener|trockensten\nwarm|A|warme|wärmer|wärmsten\nwindig|A|windige|windiger|windigsten\nwitzig|A|witzige|witziger|witzigsten\nwütend|A|wütende|wütender|wütendsten\nzahm|A|zahme|zahmer|zahmsten\nzart|A|zarte|zarter|zartesten\nzufrieden|A|zufriedene|zufriedener|zufriedensten\ndurstig|A|durstige|durstiger|durstigsten\nehrlich|A|ehrliche|ehrlicher|ehrlichsten\neinsam|A|einsame|einsamer|einsamsten\nfröhlich|A|fröhliche|fröhlicher|fröhlichsten\ngemütlich|A|gemütliche|gemütlicher|gemütlichsten\ngeduldig|A|geduldige|geduldiger|geduldigsten\ngierig|A|gierige|gieriger|gierigsten\ngruselig|A|gruselige|gruseliger|gruseligsten\nhöflich|A|höfliche|höflicher|höflichsten\nmatt|A|matte|matter|mattesten\nnervös|A|nervöse|nervöser|nervösesten\nneidisch|A|neidische|neidischer|neidischsten\nprächtig|A|prächtige|prächtiger|prächtigsten\nsaftig|A|saftige|saftiger|saftigsten\nschief|A|schiefe|schiefer|schiefsten\nschlimm|A|schlimme|schlimmer|schlimmsten\nschwierig|A|schwierige|schwieriger|schwierigsten\nunheimlich|A|unheimliche|unheimlicher|unheimlichsten\nvorsichtig|A|vorsichtige|vorsichtiger|vorsichtigsten\nwichtig|A|wichtige|wichtiger|wichtigsten\nzornig|A|zornige|zorniger|zornigsten\ndreckig|A|dreckige|dreckiger|dreckigsten\nängstlich|A|ängstliche|ängstlicher|ängstlichsten\nartig|A|artige|artiger|artigsten\nberühmt|A|berühmte|berühmter|berühmtesten\ndankbar|A|dankbare|dankbarer|dankbarsten\ndeutlich|A|deutliche|deutlicher|deutlichsten\neinfach|A|einfache|einfacher|einfachsten\nAffe|N|M|Affen|Affen\nAmeise|N|F|Ameisen|Ameisen\nAmpel|N|F|Ampeln|Ampeln\nArzt|N|M|Ärzte|Ärzte\nAuge|N|N|Augen|Augen\nBach|N|M|Bäche|Bäche\nBäcker|N|M|Bäcker|Bäckers\nBein|N|N|Beine|Beine\nBesen|N|M|Besen|Besens\nBiene|N|F|Bienen|Bienen\nBirne|N|F|Birnen|Birnen\nBleistift|N|M|Bleistifte|Bleistifte\nBrief|N|M|Briefe|Briefe\nBrille|N|F|Brillen|Brillen\nBrücke|N|F|Brücken|Brücken\nBruder|N|M|Brüder|Brüder\nBusch|N|M|Büsche|Büsche\nDaumen|N|M|Daumen|Daumens\nDelfin|N|M|Delfine|Delfine\nDorf|N|N|Dörfer|Dörfer\nDrache|N|M|Drachen|Drachen\nEcke|N|F|Ecken|Ecken\nEimer|N|M|Eimer|Eimers\nElefant|N|M|Elefanten|Elefanten\nErdbeere|N|F|Erdbeeren|Erdbeeren\nEsel|N|M|Esel|Esels\nFarbe|N|F|Farben|Farben\nFenster|N|N|Fenster|Fensters\nFinger|N|M|Finger|Fingers\nFlasche|N|F|Flaschen|Flaschen\nFlugzeug|N|N|Flugzeuge|Flugzeuge\nFluss|N|M|Flüsse|Flüsse\nFrosch|N|M|Frösche|Frösche\nFuchs|N|M|Füchse|Füchse\nGarten|N|M|Gärten|Gärten\nGeburtstag|N|M|Geburtstage|Geburtstage\nGeschenk|N|N|Geschenke|Geschenke\nGurke|N|F|Gurken|Gurken\nHahn|N|M|Hähne|Hähne\nHai|N|M|Haie|Haie\nHemd|N|N|Hemden|Hemden\nHuhn|N|N|Hühner|Hühner\nHut|N|M|Hüte|Hüte\nJacke|N|F|Jacken|Jacken\nKäfer|N|M|Käfer|Käfers\nKaninchen|N|N|Kaninchen|Kaninchens\nKarotte|N|F|Karotten|Karotten\nKäse|N|M|Käse|Käses\nKastanie|N|F|Kastanien|Kastanien\nKerze|N|F|Kerzen|Kerzen\nKirsche|N|F|Kirschen|Kirschen\nKiste|N|F|Kisten|Kisten\nKissen|N|N|Kissen|Kissens\nKnopf|N|M|Knöpfe|Knöpfe\nKoffer|N|M|Koffer|Koffers\nKönig|N|M|Könige|Könige\nKorb|N|M|Körbe|Körbe\nKopf|N|M|Köpfe|Köpfe\nKrone|N|F|Kronen|Kronen\nKuchen|N|M|Kuchen|Kuchens\nKuh|N|F|Kühe|Kühe\nLehrer|N|M|Lehrer|Lehrers\nLeiter|N|M|Leitern|Leitern\nLöwe|N|M|Löwen|Löwen\nMädchen|N|N|Mädchen|Mädchens\nMaus|N|F|Mäuse|Mäuse\nMeer|N|N|Meere|Meere\nMesser|N|N|Messer|Messers\nMond|N|M|Monde|Monde\nMütze|N|F|Mützen|Mützen\nOhr|N|N|Ohren|Ohren\nPaket|N|N|Pakete|Pakete\nPapier|N|N|Papiere|Papiere\nPilz|N|M|Pilze|Pilze\nPirat|N|M|Piraten|Piraten\nPizza|N|F|Pizzen|Pizzen\nPuppe|N|F|Puppen|Puppen\nRabe|N|M|Raben|Raben\nRad|N|N|Räder|Räder\nRakete|N|F|Raketen|Raketen\nRose|N|F|Rosen|Rosen\nRucksack|N|M|Rucksäcke|Rucksäcke\nSalat|N|M|Salate|Salate\nSchaf|N|N|Schafe|Schafe\nSchnecke|N|F|Schnecken|Schnecken\nSchrank|N|M|Schränke|Schränke\nSchwein|N|N|Schweine|Schweine\nSessel|N|M|Sessel|Sessels\nSocke|N|F|Socken|Socken\nSofa|N|N|Sofas|Sofas\nTante|N|F|Tanten|Tanten\nTasse|N|F|Tassen|Tassen\nTeller|N|M|Teller|Tellers\nTomate|N|F|Tomaten|Tomaten\nTür|N|F|Türen|Türen\nTurm|N|M|Türme|Türme\nUhr|N|F|Uhren|Uhren\nVogel|N|M|Vögel|Vögel\nWald|N|M|Wälder|Wälder\nWolf|N|M|Wölfe|Wölfe\nZebra|N|N|Zebras|Zebras\nZitrone|N|F|Zitronen|Zitronen\nZug|N|M|Züge|Züge\nZwerg|N|M|Zwerge|Zwerge\nGiraffe|N|F|Giraffen|Giraffen\nHausaufgabe|N|F|Hausaufgaben|Hausaufgaben\nHandy|N|N|Handys|Handys\nComputer|N|M|Computer|Computers\nLehrerin|N|F|Lehrerinnen|Lehrerinnen\nOma|N|F|Omas|Omas\nOpa|N|M|Opas|Opas\nMama|N|F|Mamas|Mamas\nPapa|N|M|Papas|Papas\nSchwester|N|F|Schwestern|Schwestern\nFreundin|N|F|Freundinnen|Freundinnen\nmich|P|mich → mir|Tom sieht Mia. → Tom sieht mich.\nmir|P|mir → mich|Gib Mia das Buch! → Gib mir das Buch!\ndir|P|dir → dich|Ich helfe Mia. → Ich helfe dir.\nihn|P|ihn → ihm|Ich rufe Tom. → Ich rufe ihn.\nihm|P|ihm → ihn|Ich helfe Tom. → Ich helfe ihm.\nman|P|man → einen|Die Leute sagen das. → Man sagt das.\nwer|P|wer → wen|Tom ruft. → Wer ruft?\naus|R|ause\nbei|R|beie\nbis|R|bise\ndurch|R|durche\ngegen|R|gegene\nnach|R|nache\nob|R|obe\num|R|ume\nvon|R|vone\nzu|R|zue\nzwischen|R|zwischene\naußer|R|außere\nentlang|R|entlange\nals|R|alse\nbevor|R|bevore\nnachdem|R|nachdeme\nobwohl|R|obwohle\ndamit|R|damite\ndass|R|dasse\ndoch|R|doche\nsobald|R|sobalde\nfalls|R|fallse\ngestern|R|gesterne\nnoch|R|noche\nnur|R|nure\nwieder|R|wiedere\nvielleicht|R|vielleichte\nleider|R|leidere\nhoffentlich|R|hoffentliche\nsofort|R|soforte\nzuerst|R|zuerste\netwa|R|etwae\nkaum|R|kaume\ngenug|R|genuge\ntrotzdem|R|trotzdeme\ndeshalb|R|deshalbe\ndarum|R|darume\nalso|R|alsoe\nsonst|R|sonste\nüberall|R|überalle\nirgendwo|R|irgendwoe\ndrinnen|R|drinnene\ndraußen|R|draußene\nwo|R|woe\nwarum|R|warume\nwieso|R|wiesoe\nwoher|R|wohere\nwohin|R|wohine\ntschüss|R|tschüsse\naua|R|auae\njuhu|R|juhue\ndamals|R|damalse\nmanchmal|R|manchmale\nniemals|R|niemalse\nmeistens|R|meistense\nmorgens|R|morgense\nabends|R|abendse\nnachts|R|nachtse\nhinein|R|hineine\nheraus|R|herause\nvorgestern|R|vorgesterne\nübermorgen|R|übermorgene\nbereits|R|bereitse\ninzwischen|R|inzwischene\njedoch|R|jedoche\naußerdem|R|außerdeme\nnämlich|R|nämliche\nüberhaupt|R|überhaupte\nzusammen|R|zusammene";
+const NOTES={jeder:'Nicht ganz eindeutig: Allein, wie in „Jeder lacht.“, ist jeder ein Pronomen.',welcher:'Nicht ganz eindeutig: Allein, wie in „Welcher ist deiner?“, ist welcher ein Pronomen.',mancher:'Nicht ganz eindeutig: Allein, wie in „Mancher mag das.“, ist mancher ein Pronomen.',irgendein:'Nicht ganz eindeutig: Als irgendeiner, wie in „Irgendeiner kommt.“, ist es ein Pronomen.',sie:'Nicht ganz eindeutig: sie hat auch die Form ihr. Und „ihr Bruder“ geht – dann ist ihr ein Artikelwort.'};
+const META={};
+/* Zeile im Spiel aus einem Wörterbuch-Eintrag bauen (Proben bis zur richtigen Station) */
+function rForm(w){const l=w.toLowerCase(),c=l.endsWith('e')?[l+'n',l+'s',l+'r']:[l+'e',l+'en',l+'er',l+'es'];return c.find(k=>!(LX&&(LX.low.has(k)||LX.forms.has(k))))||c[0]}
+function genRow(f){
+ const w=f[0],c=f[1],st=w.endsWith('e')?w.slice(0,-1):w,alt={},m={};
+ let s0,s1='du '+st+'st',s2='der '+w+' Blins',s3='der '+w+' · die '+w+' · das '+w,s4=w+' Bruder · '+w+' Tasche · '+w+' Eis';
+ if(c==='V'){s0=w+' → '+f[5];s1='du '+f[2];alt[1]='ich '+f[3]+' · ich '+f[5]+' · ich '+(f[7]==='s'?'bin':'habe')+' '+f[6]}
+ else if(c==='A'){s0=w+' → '+(f[3]||f[2]);s2='der '+f[2]+' Blins';if(f[3])alt[2]=w+' · '+f[3]+' · am '+f[4];else m.lock=2}
+ else if(c==='N'){const art={M:'der',F:'die',N:'das',P:'die'}[f[2]]||'die';s0=f[4]?w+' → '+f[4]:art+' '+w+' → '+({der:'des',das:'des',die:'der'}[art]==='der'&&f[2]==='P'?'den':{der:'des',das:'des',die:'der'}[art])+' '+w;s3=art+' '+w;if(f[3])alt[3]='viele '+f[3];else m.lock=3}
+ else if(c==='B'){s0=f[2];s4=f[3]}
+ else if(c==='P'){s0=f[2];if(f[3])ERS[w]=f[3]}
+ else s0=w+' → '+(f[2]||rForm(w));
+ return {row:[w,c,s0,s1,s2,s3,s4].slice(0,3+EX[c]),alt,m};
+}
+let LX=null;
+for(const l of WX.split('\n')){const g=genRow(l.split('|')),w=g.row[0];W.push(g.row);if(Object.keys(g.alt).length)ALT[w]=Object.assign({},g.alt,ALT[w]||{});if(g.m.lock)META[w]={lock:g.m.lock}}
 const PRAISE=['Richtig!','Genau!','Stark!','Super!','Jawoll!'];
-const fresh=()=>({mode:'ueben',pro:false,alt:0,lv:1,sc:0,hp:3,cb:0,q:[],i:0,s:0,ok:true,land:{V:[],A:[],N:[],B:[],P:[],R:[]},ph:'title'});
+const fresh=()=>({own:false,mode:'ueben',pro:false,alt:0,lv:1,sc:0,hp:3,cb:0,q:[],i:0,s:0,ok:true,land:{V:[],A:[],N:[],B:[],P:[],R:[]},ph:'title'});
 let S=fresh(),busy=true,cur=null,raf=0,run=0,wait=null,ac=null;
 let snd=false,tts=false,best=0;
 try{const o=JSON.parse(localStorage.getItem('wr-set')||'{}');snd=o.snd===true;tts=!!o.tts;best=+(localStorage.getItem('wr-best')||0)||0}catch(e){}
@@ -775,10 +835,12 @@ function timer(){
  raf=requestAnimationFrame(step);
 }
 function gate(){
- setHL(S.s);btnLabels();$('gq').hidden=false;card.scrollTop=0;S.alt=G[S.s].an&&Math.random()<.5?1:0;showProbe();
+ const mt=META[word()[0]]||{},lk=mt.lock===S.s;
+ setHL(S.s);btnLabels();$('gq').hidden=false;card.scrollTop=0;S.alt=!lk&&G[S.s].an&&Math.random()<.5?1:0;$('t1').disabled=lk;$('t1').title=lk?'Geht bei diesem Wort nicht':'';showProbe();showNote();
  $('pw').hidden=!S.pro;$('pww').textContent=word()[0];
  fb('');btns(true);busy=false;if(tts)sayProbe();timer();
 }
+function showNote(){const w=word()[0],n=(META[w]&&META[w].note)||NOTES[w]||'',e=$('amb');e.hidden=!n;e.textContent='';if(!n)return;const i=n.indexOf(':');if(i>0){const b=document.createElement('b');b.textContent=n.slice(0,i+1);e.append(b,n.slice(i+1))}else e.textContent=n}
 function tabLabel(b,ls){b.textContent=ls[0];if(ls[1]){const s=document.createElement('small');s.textContent=ls[1];b.appendChild(s)}}
 function showProbe(){
  const g=G[S.s],a=S.alt&&g.an;
@@ -839,12 +901,12 @@ function land(k){
 }
 const unland=()=>{card.classList.remove('landed');card.style.removeProperty('--lc')};
 function end(over){
- unland();$('tabs').hidden=true;$('gn').hidden=false;busy=true;cancelAnimationFrame(raf);btns(false);setHL(null);
+ unland();$('tabs').hidden=true;$('gn').hidden=false;$('amb').hidden=true;busy=true;cancelAnimationFrame(raf);btns(false);setHL(null);
  if(S.sc>best){best=S.sc;try{localStorage.setItem('wr-best',best)}catch(e){}}
  S.ph=over?'over':'end';hud();
  $('eh').textContent=over?'Game over':'Runde geschafft!';
  $('es').textContent='Punkte: '+S.sc+' · Rekord: '+best;
- $('en').textContent=over?'Nochmal':'Nächste Runde';
+ $('en').textContent=over||S.own?'Nochmal':'Nächste Runde';$('ew').hidden=!S.own;
  const box=$('esum');box.textContent='';
  for(const k in LBL){if(!S.land[k].length)continue;const d=document.createElement('div'),i=document.createElement('i'),t=document.createElement('span');
   i.textContent=POOL[k];i.style.background=COL[k];t.textContent=S.land[k].join(', ');d.append(i,t);box.append(d)}
@@ -852,9 +914,9 @@ function end(over){
  try{$('en').focus({preventScroll:true})}catch(e){}
 }
 function round(){
- run++;S.ph='play';S.hp=3;S.cb=0;S.i=0;S.q=pick();S.land={V:[],A:[],N:[],B:[],P:[],R:[]};
+ run++;S.ph='play';S.hp=3;S.cb=0;S.i=0;S.q=S.own?shuf(ownRows()):pick();S.land={V:[],A:[],N:[],B:[],P:[],R:[]};
  ov.hidden=true;hud();busy=true;btns(false);TK.g.style.visibility='hidden';
- banner('LEVEL '+lvOf(),'RUNDE '+S.lv+' · LOS!');sLand();
+ banner(S.own?'EIGENE WÖRTER':'LEVEL '+lvOf(),'RUNDE '+S.lv+' · LOS!');sLand();
  const r=run;setTimeout(()=>{if(r!==run)return;TK.g.style.visibility='';next()},RM?800:1250);
 }
 const lvOf=()=>S.mode==='arcade'?3:S.pro?2:1;
@@ -862,12 +924,13 @@ function newGame(L){S=fresh();S.mode=L===3?'arcade':'ueben';S.pro=L>1;round()}
 function menu(){
  unland();landId++;$('ban').hidden=true;TK.g.style.visibility='';
  $('tabs').hidden=true;$('gn').hidden=false;run++;busy=true;cancelAnimationFrame(raf);btns(false);S.ph='title';setHL(null);
- $('oE').hidden=true;$('oT').hidden=false;ov.hidden=false;fb('');
+ $('oE').hidden=true;$('oW').hidden=true;$('oT').hidden=false;ov.hidden=false;fb('');$('amb').hidden=true;
  try{$('L1').focus({preventScroll:true})}catch(e){}
 }
 
 $('L1').onclick=()=>newGame(1);$('L2').onclick=()=>newGame(2);$('L3').onclick=()=>newGame(3);
-$('en').onclick=()=>{if(S.ph==='over')newGame(lvOf());else{S.lv++;round()}};
+$('en').onclick=()=>{if(S.ph==='over'){if(S.own){const m=S.mode,p=S.pro;S=fresh();S.own=true;S.mode=m;S.pro=p;round()}else newGame(lvOf())}else{S.lv++;round()}};
+$('ew').onclick=()=>openOwn();
 $('em').onclick=menu;$('menu').onclick=menu;
 const D=document,isFull=()=>!!(D.fullscreenElement||D.webkitFullscreenElement);
 $('full').hidden=!(D.fullscreenEnabled||D.webkitFullscreenEnabled);
@@ -881,7 +944,7 @@ try{new ResizeObserver(fitCols).observe(CAB)}catch(e){addEventListener('resize',
 fitCols();
 $('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);
 $('wei').onclick=()=>{const f=wait;wait=null;showWei(false);if(f)f()};
-const pickT=v=>{if(busy||S.ph!=='play'||S.alt===v)return;S.alt=v;showProbe();if(tts)sayProbe()};
+const pickT=v=>{if(busy||S.ph!=='play'||S.alt===v||(v===1&&$('t1').disabled))return;S.alt=v;showProbe();if(tts)sayProbe()};
 $('t0').onclick=()=>pickT(0);$('t1').onclick=()=>pickT(1);
 const setOpt=()=>{$('snd').setAttribute('aria-pressed',snd);$('tts').setAttribute('aria-pressed',tts)};
 $('say').onclick=()=>{if(S.ph==='play'&&!busy)sayProbe();else say($('pt').textContent)};
@@ -889,11 +952,126 @@ $('tts').onclick=()=>{tts=!tts;setOpt();saveSet();if(tts)say($('pt').textContent
 $('snd').onclick=()=>{snd=!snd;setOpt();saveSet();if(snd)sGood()};
 document.addEventListener('keydown',e=>{
  if(!intro.hidden&&(e.key==='Enter'||e.key===' ')){e.preventDefault();leaveIntro();return}
+ if(e.target.closest&&e.target.closest('input,textarea'))return;
  if(e.target.closest&&e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
  if(!$('wei').hidden&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('wei').click();return}
  if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();answer(true)}
  else if(e.key==='ArrowRight'||e.key==='l'||e.key==='d'){e.preventDefault();answer(false)}
 });
+
+/* Eigene Wörter: Eingabe, Tippfehler, Einordnung */
+let OWN=[],OWNL=1,QUEUE=[];
+try{const o=JSON.parse(localStorage.getItem('wr-own')||'{}');if(Array.isArray(o.w))OWN=o.w.filter(x=>typeof x==='string').slice(0,20);if([1,2,3].includes(o.l))OWNL=o.l}catch(e){}
+const saveOwn=()=>{try{localStorage.setItem('wr-own',JSON.stringify({w:OWN,l:OWNL}))}catch(e){}};
+const fold=s=>s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
+function parseLex(d){
+ const ex=new Map(),low=new Map(),forms=new Map(),words=[];
+ for(const l of d.L.split('\n')){const f=l.split('|'),w=f[0];if(!ex.has(w)){ex.set(w,[]);words.push(w)}ex.get(w).push(f);
+  const lw=w.toLowerCase();if(!low.has(lw))low.set(lw,[]);if(!low.get(lw).includes(w))low.get(lw).push(w);
+  const fs=f[1]==='V'?[f[2],f[3],f[4],f[5],f[6]]:f[1]==='A'?[f[2],f[3],f[4],f[4]&&f[4].replace(/n$/,'')]:f[1]==='N'?[f[3],f[4]]:[];
+  for(const x of fs){if(!x||x.includes(' '))continue;const k=x.toLowerCase();if(k!==lw&&!forms.has(k))forms.set(k,w)}}
+ return {ex,low,forms,words,fw:words.map(fold),note:d.N||{}};
+}
+function loadLex(cb){
+ if(LX)return cb(true);
+ const go=()=>{try{LX=parseLex(window.WR_LEX);cb(true)}catch(e){cb(false)}};
+ if(window.WR_LEX)return go();
+ const s=document.createElement('script');s.src='lexikon.js';s.onload=go;s.onerror=()=>cb(false);document.head.appendChild(s);
+}
+function dist(a,b,max){
+ if(Math.abs(a.length-b.length)>max)return max+1;
+ let p2=null,p=[];for(let j=0;j<=b.length;j++)p.push(j);
+ for(let i=1;i<=a.length;i++){const c=[i];let lo=i;
+  for(let j=1;j<=b.length;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c.push(v);if(v<lo)lo=v}
+  if(lo>max)return max+1;p2=p;p=c}
+ return p[b.length];
+}
+function fuzzy(t,n){
+ const f=fold(t),max=f.length<=3?0:f.length<=5?1:2,out=[];if(!max)return out;
+ for(let i=0;i<LX.words.length;i++){const d=dist(f,LX.fw[i],max);if(d<=max)out.push([d,i])}
+ out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return out.filter(x=>x[0]===out[0][0]).slice(0,n).map(x=>LX.words[x[1]]);
+}
+function lookup(t){
+ if(LX.ex.has(t))return {ok:t};
+ const low=t.toLowerCase(),sug=[],add=(w,why)=>{if(w&&!sug.some(s=>s.w===w))sug.push({w,why})};
+ (LX.low.get(low)||[]).forEach(w=>add(w,w[0]!==w[0].toLowerCase()?'gross':'klein'));
+ const um=low.replace(/ae/g,'ä').replace(/oe/g,'ö').replace(/ue/g,'ü'),vs=new Set([um,low.replace(/ss/g,'ß'),low.replace(/ß/g,'ss'),um.replace(/ss/g,'ß')]);vs.delete(low);
+ if(/s$/.test(low))vs.add(low.replace(/s$/,'ß'));
+ vs.forEach(v=>(LX.low.get(v)||[]).forEach(w=>add(w,'schreib')));
+ for(const v of [low,...vs]){const l=LX.forms.get(v);if(l)add(l,'form')}
+ if(sug.length)return {sug:sug.slice(0,2)};
+ fuzzy(low,3).forEach(w=>add(w,'tipp'));
+ return {sug};
+}
+const ART1={V:'ein Verb',A:'ein Adjektiv',N:'ein Nomen',B:'ein Artikelwort',P:'ein Pronomen'};
+const EXS={V:f=>'du '+f[2],A:f=>'der '+f[2]+' Blins',B:f=>f[3].split(' · ')[0]};
+function classify(w){
+ const es=LX.ex.get(w);let f=null;for(const c of 'VANBPR'){f=es.find(e=>e[1]===c);if(f)break}
+ let note=LX.note[w]||NOTES[w]||'';
+ const others=[...new Set(es.map(e=>e[1]))].filter(c=>c!==f[1]);
+ if(!note&&others.length){const o=others[0],g=es.find(e=>e[1]===o),x=EXS[o]&&EXS[o](g);
+  note=o==='R'?'Nicht ganz eindeutig: '+w+' bleibt manchmal unverändert. Dann kommt es in die Restekiste.':'Nicht ganz eindeutig: '+w+' kann auch '+ART1[o]+' sein'+(x?', wie in „'+x+'“':'')+'.'}
+ return {f,note};
+}
+function ownRows(){
+ const q=[];
+ for(const w of OWN){
+  if(!LX.ex.has(w))continue;
+  const {f,note}=classify(w);let i=W.findIndex(r=>r[0]===w&&r[1]===f[1]);
+  if(i<0){const g=genRow(f);i=W.push(g.row)-1;ALT[w]=Object.assign({},ALT[w]||{},g.alt);if(g.m.lock)META[w]=Object.assign({},META[w]||{},{lock:g.m.lock})}
+  if(note)META[w]=Object.assign({},META[w]||{},{note});
+  q.push(i);
+ }
+ return q;
+}
+function renderOwn(){
+ const box=$('wl');box.textContent='';
+ if(!OWN.length){const p=document.createElement('p');p.className='wempty';p.textContent='Noch keine Wörter.';box.append(p)}
+ OWN.forEach((w,i)=>{const b=document.createElement('span');b.className='chip';b.append(w);const x=document.createElement('button');x.type='button';x.setAttribute('aria-label',w+' entfernen');x.textContent='×';x.onclick=()=>{OWN.splice(i,1);saveOwn();renderOwn()};b.append(x);box.append(b)});
+ $('wgo').disabled=!OWN.length||!LX;$('wgo').textContent=OWN.length?'Los! ('+OWN.length+(OWN.length===1?' Wort)':' Wörter)'):'Los!';
+ document.querySelectorAll('.wlv button').forEach(b=>b.setAttribute('aria-checked',+b.dataset.l===OWNL));
+}
+function addOwn(w){if(OWN.includes(w))return '„'+w+'“ ist schon dabei.';if(OWN.length>=20)return 'Höchstens 20 Wörter.';OWN.push(w);saveOwn();renderOwn();return ''}
+function sugMsg(t,chips){
+ const box=$('wsug');box.textContent='';if(!t)return;
+ const p=document.createElement('p');p.textContent=t;box.append(p);
+ if(!chips)return;
+ const d=document.createElement('div');d.className='sugs';
+ for(const c of chips){const b=document.createElement('button');b.type='button';b.textContent=c.w;b.onclick=()=>processQueue(addOwn(c.w));d.append(b)}
+ const no=document.createElement('button');no.type='button';no.className='no';no.textContent='Nein';no.onclick=()=>processQueue('');d.append(no);box.append(d);
+ try{d.firstChild.focus({preventScroll:true})}catch(e){}
+}
+function tokens(raw){
+ const out=[];
+ for(const part of raw.split(/[,;\n]+/)){const t=part.trim().split(/\s+/).map(x=>x.replace(/[^A-Za-zÄÖÜäöüß-]/g,'').replace(/^-+|-+$/g,'')).filter(Boolean);if(!t.length)continue;
+  if(t.length===2&&/^(der|die|das|ein|eine)$/i.test(t[0]))out.push(t[1]);else out.push(...t)}
+ return out.slice(0,30);
+}
+function processQueue(msg){
+ const notes=msg?[msg]:[];
+ while(QUEUE.length){
+  const t=QUEUE.shift(),r=lookup(t);
+  if(r.ok){const m=addOwn(r.ok);if(m)notes.push(m);continue}
+  if(r.sug.length){
+   const s=r.sug,why=s[0].why;let q='Meinst du '+s.map(x=>'„'+x.w+'“').join(' oder ')+'?';
+   if(s.length===1&&why==='gross')q+=' Nomen schreibt man groß.';
+   else if(s.length===1&&why==='klein')q+=' Dieses Wort schreibt man klein.';
+   else if(s.length===1&&why==='form')q='Meinst du die Grundform „'+s[0].w+'“?';
+   sugMsg((notes.length?notes.join(' ')+' ':'')+'Du hast „'+t+'“ geschrieben. '+q,s);return}
+  notes.push('„'+t+'“ kenne ich leider nicht. Probier ein anderes Wort.');
+ }
+ sugMsg(notes.join(' '));try{$('wi').focus({preventScroll:true})}catch(e){}
+}
+function openOwn(){
+ $('oT').hidden=true;$('oE').hidden=true;$('oW').hidden=false;ov.hidden=false;QUEUE=[];renderOwn();
+ if(!LX){sugMsg('Die Wörterliste wird geladen …');$('wi').disabled=true}
+ loadLex(ok=>{$('wi').disabled=!ok;sugMsg(ok?'':'Die Wörterliste konnte nicht geladen werden. Lade die Seite neu.');renderOwn();if(ok)try{$('wi').focus({preventScroll:true})}catch(e){}});
+}
+$('LO').onclick=openOwn;
+$('wf').onsubmit=e=>{e.preventDefault();if(!LX)return;QUEUE=tokens($('wi').value);$('wi').value='';if(QUEUE.length)processQueue('')};
+document.querySelectorAll('.wlv button').forEach(b=>b.onclick=()=>{OWNL=+b.dataset.l;saveOwn();renderOwn()});
+$('wgo').onclick=()=>{if(!OWN.length||!LX)return;S=fresh();S.own=true;S.mode=OWNL===3?'arcade':'ueben';S.pro=OWNL>1;round()};
+$('wback').onclick=menu;
 
 /* Intro: ein Wort rutscht die Wendel hinunter */
 const intro=$('intro'),IS=$('isvg');
@@ -949,7 +1127,7 @@ try{document.fonts&&document.fonts.ready.then(refit)}catch(e){}
 
 function start(d){
  setOpt();
- if(d&&d.ph==='play'&&Array.isArray(d.q)&&d.q.length&&d.i<d.q.length&&d.land){
+ if(d&&d.ph==='play'&&!d.own&&Array.isArray(d.q)&&d.q.length&&d.i<d.q.length&&d.land){
   intro.hidden=true;S=Object.assign(fresh(),d);run++;ov.hidden=true;hud();TK.setWord(word()[0]);
   requestAnimationFrame(()=>{fitLabels(FS);place(S.s?'R'+S.s:'R0');gate()});
  }else{
@@ -958,7 +1136,7 @@ function start(d){
   showIntro();
  }
 }
-if(/[?&]test/.test(location.search))window.__wr={get S(){return S},right,busy:()=>busy};
+if(/[?&]test/.test(location.search))window.__wr={get S(){return S},right,busy:()=>busy,W,META,lookup:t=>LX?lookup(t):null,classify:w=>LX?classify(w):null,own:()=>OWN};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
