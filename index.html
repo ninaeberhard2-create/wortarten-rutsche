@@ -983,7 +983,7 @@ function hsh(s){let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);
 function isBad(t){
  const f=fold(t);if(LX.bx.has(hsh(f)))return true;
  for(let i=0;i<f.length;i++)for(let l=4;l<=10&&i+l<=f.length;l++){const s=f.substr(i,l);if(!LX.by.has(hsh(s)))continue;
-  if(s==='arsch'&&i>0&&!f.slice(0,i).endsWith('ver'))continue;if(s==='hure'&&i>0&&f[i-1]==='c')continue;return true}
+  const k=hsh(s);if(k==='fw7bk'&&i>0&&!f.slice(0,i).endsWith('ver'))continue;if(k==='w44bqz'&&i>0&&f[i-1]==='c')continue;return true}
  return false;
 }
 function lookup(t){
